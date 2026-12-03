@@ -1,62 +1,736 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>فلتر تنقية المياه - فاطمة حسام الدين سليمان</title>
-<style>
-*{box-sizing:border-box;font-family:'Segoe UI',Tahoma,Arial,sans-serif}
-body{margin:0;background:#F1F5F9;color:#0F172A;line-height:1.8}
-header{background:#0B3D91;color:#fff;padding:36px 20px;text-align:center}
-header h1{margin:0;font-size:34px}
-header p{margin:8px 0 0;font-size:18px;color:#DBEAFE}
-.badge{display:inline-block;background:#fff;color:#0B3D91;padding:8px 16px;border-radius:999px;font-weight:800;margin-top:16px}
-.wrap{max-width:900px;margin:0 auto;padding:20px}
-.card{background:#fff;border:2px solid #CBD5E1;border-radius:16px;padding:22px;margin-bottom:18px}
-.card h2{margin-top:0;color:#0B3D91;border-bottom:3px solid #38BDF8;padding-bottom:8px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.item{background:#EFF6FF;border:1px solid #BFDBFE;border-radius:12px;padding:14px;font-weight:700;color:#1E3A8A}
-.step{background:#F8FAFC;border-right:6px solid #0284C7;border-radius:10px;padding:14px;margin-bottom:10px}
-.step b{color:#0B3D91}
-.before-after{display:grid;grid-template-columns:1fr 1fr;gap:12px;text-align:center}
-.dirty{background:#8A5A2B;color:#fff;padding:28px;border-radius:12px;font-weight:800}
-.clean{background:#06B6D4;color:#fff;padding:28px;border-radius:12px;font-weight:800}
-.q{background:#FFFBEB;border:1px solid #FDE68A;border-radius:12px;padding:14px;margin-bottom:10px}
-.q b{color:#92400E}
-footer{text-align:center;padding:20px;color:#334155;font-weight:700}
-@media(max-width:600px){.grid,.before-after{grid-template-columns:1fr}header h1{font-size:26px}}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>فلتر تنقية المياه | مشروع الطالبة فاطمة حسام الدين</title>
+    <!-- خطوط عربية فخمة وأيقونات -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- مكتبة توليد QR Code تلقائي -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+    <style>
+        :root {
+            --bg-dark: #030a1c;
+            --bg-gradient: radial-gradient(circle at top right, #0a2540 0%, #030a1c 60%, #010409 100%);
+            --cyan-glow: #00f2fe;
+            --blue-primary: #0ea5e9;
+            --blue-deep: #0284c7;
+            --gold-accent: #fbbf24;
+            --glass-bg: rgba(15, 30, 56, 0.72);
+            --glass-border: rgba(0, 242, 254, 0.22);
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Cairo', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--bg-gradient);
+            color: var(--text-main);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* خلفية فقاعات مائية متحركة */
+        .bubbles-container {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .bubble {
+            position: absolute;
+            bottom: -100px;
+            background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.4), rgba(0, 242, 254, 0.1));
+            border: 1px solid rgba(0, 242, 254, 0.3);
+            border-radius: 50%;
+            animation: rise var(--duration) infinite ease-in;
+        }
+
+        @keyframes rise {
+            0% { transform: translateY(0) scale(1); opacity: 0; }
+            20% { opacity: 0.7; }
+            80% { opacity: 0.5; }
+            100% { transform: translateY(-115vh) scale(1.3); opacity: 0; }
+        }
+
+        /* شريط التنقل السريع */
+        nav {
+            position: sticky;
+            top: 15px;
+            z-index: 100;
+            max-width: 960px;
+            margin: 15px auto 0;
+            background: rgba(10, 25, 47, 0.85);
+            backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border);
+            border-radius: 999px;
+            padding: 10px 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .nav-brand {
+            font-weight: 900;
+            color: var(--cyan-glow);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 1.05rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            color: var(--text-main);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 700;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--cyan-glow);
+        }
+
+        /* الهيدر الرئيسي */
+        header {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            padding: 55px 20px 40px;
+            max-width: 960px;
+            margin: 0 auto;
+        }
+
+        .glow-icon {
+            width: 85px;
+            height: 85px;
+            margin: 0 auto 20px;
+            background: linear-gradient(135deg, var(--blue-primary), var(--cyan-glow));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.6rem;
+            color: #030a1c;
+            box-shadow: 0 0 35px rgba(0, 242, 254, 0.5);
+            animation: pulseGlow 3s infinite alternate;
+        }
+
+        @keyframes pulseGlow {
+            from { box-shadow: 0 0 20px rgba(0, 242, 254, 0.4); transform: translateY(0); }
+            to { box-shadow: 0 0 45px rgba(0, 242, 254, 0.85); transform: translateY(-6px); }
+        }
+
+        header h1 {
+            font-size: 2.8rem;
+            font-weight: 900;
+            background: linear-gradient(90deg, #ffffff, var(--cyan-glow), #ffffff);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shineText 4s linear infinite;
+            margin-bottom: 10px;
+        }
+
+        @keyframes shineText {
+            to { background-position: 200% center; }
+        }
+
+        header p {
+            font-size: 1.15rem;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        .student-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            margin-top: 22px;
+            padding: 12px 28px;
+            background: rgba(251, 191, 36, 0.12);
+            border: 1px solid rgba(251, 191, 36, 0.45);
+            border-radius: 999px;
+            color: var(--gold-accent);
+            font-weight: 800;
+            font-size: 1.05rem;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+        }
+
+        /* حاوية البطاقات */
+        .wrap {
+            position: relative;
+            z-index: 1;
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 10px 20px 50px;
+            display: flex;
+            flex-direction: column;
+            gap: 28px;
+        }
+
+        .card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(18px);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            padding: 30px;
+            box-shadow: 0 18px 45px rgba(0, 0, 0, 0.45);
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.7s ease, transform 0.7s ease, border-color 0.3s ease;
+        }
+
+        .card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .card:hover {
+            border-color: rgba(0, 242, 254, 0.55);
+        }
+
+        .card-title {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.55rem;
+            font-weight: 900;
+            color: var(--cyan-glow);
+            margin-bottom: 18px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            padding-bottom: 12px;
+        }
+
+        .card-title i {
+            background: rgba(0, 242, 254, 0.15);
+            padding: 10px;
+            border-radius: 12px;
+            font-size: 1.2rem;
+        }
+
+        p {
+            line-height: 1.8;
+            font-size: 1.05rem;
+            color: #e2e8f0;
+        }
+
+        .highlight {
+            color: var(--cyan-glow);
+            font-weight: 800;
+            background: rgba(0, 242, 254, 0.12);
+            padding: 2px 8px;
+            border-radius: 6px;
+        }
+
+        /* شبكة الأدوات */
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 14px;
+        }
+
+        .tool-item {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 16px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transition: 0.3s;
+        }
+
+        .tool-item:hover {
+            background: rgba(0, 242, 254, 0.12);
+            border-color: var(--cyan-glow);
+            transform: translateY(-4px);
+        }
+
+        .tool-emoji {
+            font-size: 1.6rem;
+        }
+
+        /* خطوات التنفيذ */
+        .steps-list {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .step-box {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            background: rgba(255, 255, 255, 0.03);
+            border-right: 4px solid var(--cyan-glow);
+            border-radius: 14px;
+            padding: 16px 20px;
+            transition: 0.3s;
+        }
+
+        .step-box:hover {
+            background: rgba(0, 242, 254, 0.08);
+            transform: translateX(-6px);
+        }
+
+        .step-num {
+            min-width: 38px;
+            height: 38px;
+            background: linear-gradient(135deg, var(--blue-primary), var(--cyan-glow));
+            color: #030a1c;
+            font-weight: 900;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+        }
+
+        /* محاكي الفلتر التفاعلي */
+        .simulator-box {
+            background: rgba(2, 8, 23, 0.7);
+            border: 1px solid rgba(0, 242, 254, 0.25);
+            border-radius: 20px;
+            padding: 25px;
+            text-align: center;
+        }
+
+        .filter-visual {
+            width: 180px;
+            margin: 20px auto;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-radius: 16px 16px 40px 40px;
+            overflow: hidden;
+            position: relative;
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .layer {
+            padding: 12px 5px;
+            font-weight: 800;
+            font-size: 0.85rem;
+            border-bottom: 1px dashed rgba(255, 255, 255, 0.2);
+            transition: 0.4s;
+        }
+
+        .layer-gravel { background: rgba(148, 163, 184, 0.35); color: #f1f5f9; }
+        .layer-sand { background: rgba(251, 191, 36, 0.35); color: #fef3c7; }
+        .layer-charcoal { background: rgba(30, 41, 59, 0.9); color: #cbd5e1; }
+        .layer-cotton { background: rgba(255, 255, 255, 0.85); color: #0f172a; border-bottom: none; }
+
+        .sim-btn {
+            background: linear-gradient(135deg, var(--blue-primary), var(--cyan-glow));
+            color: #030a1c;
+            border: none;
+            padding: 12px 28px;
+            border-radius: 999px;
+            font-weight: 900;
+            font-size: 1rem;
+            cursor: pointer;
+            box-shadow: 0 0 20px rgba(0, 242, 254, 0.4);
+            transition: 0.3s;
+        }
+
+        .sim-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 30px rgba(0, 242, 254, 0.7);
+        }
+
+        .sim-status {
+            margin-top: 15px;
+            font-weight: 800;
+            color: var(--gold-accent);
+            min-height: 28px;
+        }
+
+        /* مقارنة قبل وبعد */
+        .compare-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+            margin-bottom: 18px;
+        }
+
+        .compare-card {
+            padding: 28px 20px;
+            border-radius: 18px;
+            text-align: center;
+            font-weight: 900;
+            font-size: 1.25rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .dirty-water {
+            background: linear-gradient(135deg, #78350f, #92400e);
+            border: 1px solid #b45309;
+            color: #fef3c7;
+        }
+
+        .clean-water {
+            background: linear-gradient(135deg, #0284c7, #06b6d4);
+            border: 1px solid var(--cyan-glow);
+            color: #ffffff;
+            box-shadow: 0 0 25px rgba(6, 182, 212, 0.35);
+        }
+
+        .warning-note {
+            background: rgba(245, 158, 11, 0.12);
+            border: 1px solid rgba(245, 158, 11, 0.4);
+            border-radius: 14px;
+            padding: 14px 18px;
+            color: #fde68a;
+            font-size: 0.98rem;
+        }
+
+        /* الأسئلة التفاعلية (Accordion) */
+        .faq-item {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 14px;
+            margin-bottom: 12px;
+            overflow: hidden;
+        }
+
+        .faq-question {
+            width: 100%;
+            background: none;
+            border: none;
+            color: var(--gold-accent);
+            padding: 16px 20px;
+            text-align: right;
+            font-size: 1.05rem;
+            font-weight: 800;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.35s ease, padding 0.35s ease;
+            padding: 0 20px;
+            color: #e2e8f0;
+            font-size: 0.98rem;
+        }
+
+        .faq-item.open .faq-answer {
+            max-height: 150px;
+            padding: 0 20px 16px;
+        }
+
+        .faq-item.open .faq-question i {
+            transform: rotate(180deg);
+        }
+
+        /* صندوق الـ QR Code */
+        .qr-section {
+            text-align: center;
+            background: linear-gradient(135deg, rgba(15, 30, 56, 0.9), rgba(2, 132, 199, 0.25));
+        }
+
+        .qr-frame {
+            display: inline-block;
+            background: #ffffff;
+            padding: 16px;
+            border-radius: 20px;
+            border: 4px solid var(--cyan-glow);
+            box-shadow: 0 0 30px rgba(0, 242, 254, 0.35);
+            margin: 15px 0;
+        }
+
+        .share-btn {
+            margin-top: 12px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid var(--cyan-glow);
+            color: var(--cyan-glow);
+            padding: 10px 22px;
+            border-radius: 999px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .share-btn:hover {
+            background: var(--cyan-glow);
+            color: #030a1c;
+        }
+
+        footer {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            padding: 25px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--text-muted);
+            font-weight: 700;
+        }
+
+        footer span {
+            color: var(--cyan-glow);
+            font-weight: 900;
+        }
+
+        @media (max-width: 650px) {
+            header h1 { font-size: 2rem; }
+            .compare-grid { grid-template-columns: 1fr; }
+            .nav-links { display: none; }
+        }
+    </style>
 </head>
 <body>
-<header>
-<h1>💧 فلتر تنقية المياه</h1>
-<p>Water Purification Filter | علوم متكاملة - الوحدة الأولى</p>
-<div class="badge">تصميم الطالبة: فاطمة حسام الدين سليمان &nbsp; | &nbsp; الفصل: 1 / 4</div>
-</header>
-<div class="wrap">
-<div class="card"><h2>💡 فكرة المشروع</h2><p>جبت مية معكرة فيها تراب، وعملت فلتر بخامات بسيطة من البيت، والمية نزلت منه أنضف وأوضح. العملية دي اسمها <b>Filtration</b>.</p></div>
-<div class="card"><h2>🧰 الأدوات</h2><div class="grid">
-<div class="item">🍼 إزازة بلاستيك فاضية</div><div class="item">✂️ مقص</div>
-<div class="item">🧶 قطن</div><div class="item">🏖️ رمل نضيف</div>
-<div class="item">🪨 زلط صغير</div><div class="item">⚫ فحم</div>
-<div class="item">🥤 مية معكرة</div><div class="item">🥛 كوباية نضيفة</div>
-</div></div>
-<div class="card"><h2>🛠️ خطوات التنفيذ</h2>
-<div class="step"><b>1 -</b> قطعت الإزازة من النص وخليت الجزء اللي فوق زي القمع.</div>
-<div class="step"><b>2 -</b> حطيت قطن وقماشة في بوق الإزازة عشان تسدها.</div>
-<div class="step"><b>3 -</b> حطيت طبقة فحم.</div>
-<div class="step"><b>4 -</b> حطيت طبقة رمل فوق الفحم.</div>
-<div class="step"><b>5 -</b> حطيت طبقة زلط فوق الرمل.</div>
-<div class="step"><b>6 -</b> صبيت المية المعكرة بالراحة، ونزلت نضيفة في الكوباية.</div>
-</div>
-<div class="card"><h2>🔬 النتيجة</h2><div class="before-after"><div class="dirty">قبل<br>مية معكرة</div><div class="clean">بعد<br>مية أنضف وأوضح</div></div><p><b>ملحوظة مهمة:</b> المية بقت أنضف، بس مش صالحة للشرب على طول، لازم تتغلي الأول عشان البكتيريا.</p></div>
-<div class="card"><h2>📚 التفسير العلمي</h2><p><b>1- الزلط:</b> بيشيل الشوائب الكبيرة زي التراب.</p><p><b>2- الرمل:</b> بيشيل الشوائب الصغيرة اللي مش باينة.</p><p><b>3- الفحم:</b> بيمتص اللون والريحة والمواد الضارة، ودي عملية اسمها <b>Adsorption</b>.</p><p>المشروع ده ليه علاقة بالحفاظ على المية واستدامتها، وإننا نقدر ننقي المية بخامات بسيطة.</p></div>
-<div class="card"><h2>❓ أسئلة ممكن تتسأل</h2>
-<div class="q"><b>هل المية دي صالحة للشرب؟</b><br>لا، أنضف بس، لازم تتغلي عشان البكتيريا.</div>
-<div class="q"><b>ايه فايدة الفحم؟</b><br>فيه مسام كتير بتمتص اللون والريحة.</div>
-<div class="q"><b>ايه علاقته بالمنهج؟</b><br>بيشرح الخواص الفيزيائية للمية والمحاليل ودورنا في الحفاظ على المية.</div>
-</div>
-</div>
-<footer>تصميم الطالبة: فاطمة حسام الدين سليمان | الفصل: 1 / 4</footer>
+
+    <!-- خلفية الفقاعات المتحركة -->
+    <div class="bubbles-container" id="bubbles"></div>
+
+    <!-- شريط التنقل -->
+    <nav>
+        <div class="nav-brand"><i class="fas fa-tint"></i> مشروع العلوم المتكاملة</div>
+        <div class="nav-links">
+            <a href="#idea">الفكرة</a>
+            <a href="#tools">الأدوات</a>
+            <a href="#steps">الخطوات</a>
+            <a href="#simulator">المحاكي</a>
+            <a href="#science">التفسير العلمي</a>
+            <a href="#qr">QR</a>
+        </div>
+    </nav>
+
+    <!-- الهيدر -->
+    <header>
+        <div class="glow-icon"><i class="fas fa-water"></i></div>
+        <h1>فلتر تنقية المياه</h1>
+        <p>Water Purification Filter | علوم متكاملة - الوحدة الأولى</p>
+        <div class="student-badge">
+            <i class="fas fa-user-graduate"></i>
+            <span>تصميم الطالبة: فاطمة حسام الدين سليمان &nbsp;|&nbsp; الفصل: 1 / 4</span>
+        </div>
+    </header>
+
+    <div class="wrap">
+
+        <!-- فكرة المشروع -->
+        <section class="card" id="idea">
+            <div class="card-title"><i class="fas fa-lightbulb"></i> فكرة المشروع</div>
+            <p>
+                قمنا بإحضار مياه معكرة تحتوي على أتربة وشوائب عالقة، وصممنا فلتر تنقية باستخدام خامات بسيطة متوفرة في المنزل، لتمر المياه عبر طبقاته وتخرج أنقى وأوضح بشكل ملحوظ. تُعرف هذه العملية علمياً باسم <span class="highlight">Filtration (الترشيح)</span>.
+            </p>
+        </section>
+
+        <!-- الأدوات -->
+        <section class="card" id="tools">
+            <div class="card-title"><i class="fas fa-toolbox"></i> الأدوات المستخدمة</div>
+            <div class="tools-grid">
+                <div class="tool-item"><span class="tool-emoji">🍼</span> إزازة بلاستيك فاضية</div>
+                <div class="tool-item"><span class="tool-emoji">✂️</span> مقص</div>
+                <div class="tool-item"><span class="tool-emoji">🧶</span> قطن طبي وقماشة</div>
+                <div class="tool-item"><span class="tool-emoji">🏖️</span> رمل نضيف</div>
+                <div class="tool-item"><span class="tool-emoji">🪨</span> زلط صغير</div>
+                <div class="tool-item"><span class="tool-emoji">⚫</span> فحم</div>
+                <div class="tool-item"><span class="tool-emoji">🥤</span> مية معكرة</div>
+                <div class="tool-item"><span class="tool-emoji">🥛</span> كوباية نضيفة</div>
+            </div>
+        </section>
+
+        <!-- خطوات التنفيذ -->
+        <section class="card" id="steps">
+            <div class="card-title"><i class="fas fa-tasks"></i> خطوات التنفيذ</div>
+            <div class="steps-list">
+                <div class="step-box"><div class="step-num">1</div><div>قطعت الإزازة من النص وخليت الجزء اللي فوق زي القمع.</div></div>
+                <div class="step-box"><div class="step-num">2</div><div>حطيت قطن وقماشة في بوق الإزازة عشان تسدها وتمنع نزول الفحم.</div></div>
+                <div class="step-box"><div class="step-num">3</div><div>حطيت طبقة فحم مطحون كأول طبقة تنقية.</div></div>
+                <div class="step-box"><div class="step-num">4</div><div>حطيت طبقة رمل نضيف فوق طبقة الفحم.</div></div>
+                <div class="step-box"><div class="step-num">5</div><div>حطيت طبقة زلط صغير فوق الرمل.</div></div>
+                <div class="step-box"><div class="step-num">6</div><div>صبيت المية المعكرة بالراحة من فوق، ونزلت نضيفة في الكوباية.</div></div>
+            </div>
+        </section>
+
+        <!-- محاكي تفاعلي لطبقات الفلتر -->
+        <section class="card" id="simulator">
+            <div class="card-title"><i class="fas fa-flask"></i> جرب عمل الفلتر تفاعلياً</div>
+            <div class="simulator-box">
+                <p>اضغط على الزر لمحاكاة مرور المياه المعكرة عبر طبقات الفلتر بالترتيب:</p>
+                <div class="filter-visual">
+                    <div class="layer layer-gravel" id="l1">🪨 طبقة الزلط (حجز الشوائب الكبيرة)</div>
+                    <div class="layer layer-sand" id="l2">🏖️ طبقة الرمل (حجز الرواسب الدقيقة)</div>
+                    <div class="layer layer-charcoal" id="l3">⚫ طبقة الفحم (امتصاص اللون والرائحة)</div>
+                    <div class="layer layer-cotton" id="l4">🧶 القطن والقماش (الترشيح النهائي)</div>
+                </div>
+                <button class="sim-btn" onclick="runSimulation()"><i class="fas fa-play"></i> ابدأ تنقية المياه</button>
+                <div class="sim-status" id="sim-status">جاهز للتجربة...</div>
+            </div>
+        </section>
+
+        <!-- النتيجة -->
+        <section class="card" id="result">
+            <div class="card-title"><i class="fas fa-microscope"></i> النتيجة والملاحظة</div>
+            <div class="compare-grid">
+                <div class="compare-card dirty-water">
+                    <i class="fas fa-times-circle" style="font-size: 2rem; margin-bottom: 8px; display: block;"></i>
+                    قبل التنقية<br><small>مية معكرة بالتراب 😖</small>
+                </div>
+                <div class="compare-card clean-water">
+                    <i class="fas fa-check-circle" style="font-size: 2rem; margin-bottom: 8px; display: block;"></i>
+                    بعد التنقية<br><small>مية أنضف وأوضح ✨</small>
+                </div>
+            </div>
+            <div class="warning-note">
+                <i class="fas fa-exclamation-triangle"></i> <b>ملحوظة علمية هامة:</b> المية بقت أنضف فيزيائياً، بس مش صالحة للشرب على طول، لازم تتغلي الأول عشان نقتل البكتيريا والميكروبات.
+            </div>
+        </section>
+
+        <!-- التفسير العلمي -->
+        <section class="card" id="science">
+            <div class="card-title"><i class="fas fa-atom"></i> التفسير العلمي</div>
+            <div class="steps-list">
+                <div class="step-box"><div class="step-num"><i class="fas fa-cubes"></i></div><div><b>الزلط:</b> يعمل كـمصفاة أولية لاحتجاز الشوائب والأجسام الكبيرة.</div></div>
+                <div class="step-box"><div class="step-num"><i class="fas fa-filter"></i></div><div><b>الرمل:</b> مسامه الضيقة تحجز الشوائب والرواسب الصغيرة العالقة.</div></div>
+                <div class="step-box"><div class="step-num"><i class="fas fa-magnet"></i></div><div><b>الفحم:</b> يمتص اللون والرائحة والمواد الكيميائية بعملية تُسمى <span class="highlight">Adsorption (الامتزاز)</span>.</div></div>
+            </div>
+            <p style="margin-top: 15px;">🌱 <b>الارتباط بالمنهج:</b> يوضح المشروع الخواص الفيزيائية للمياه والمحاليل ودور التكنولوجيا البسيطة في استدامة الموارد المائية.</p>
+        </section>
+
+        <!-- أسئلة ممكن تتسأل -->
+        <section class="card" id="faq">
+            <div class="card-title"><i class="fas fa-question-circle"></i> أسئلة المناقشة والتقييم</div>
+            <div class="faq-item open">
+                <button class="faq-question" onclick="toggleFaq(this)">
+                    <span>هل المية الناتجة صالحة للشرب مباشرة؟</span>
+                    <i class="fas fa-chevron-down"></i>
+                </button>
+                <div class="faq-answer">لا، هي أنقى من الشوائب العالقة فقط، لكن يجب غليها أو تعقيمها أولاً للقضاء على البكتيريا والكائنات الدقيقة.</div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question" onclick="toggleFaq(this)">
+                    <span>ما هي وظيفة الفحم بالتحديد في الفلتر؟</span>
+                    <i class="fas fa-chevron-down"></i>
+                </button>
+                <div class="faq-answer">يحتوي الفحم على مسام دقيقة جداً تمنحه مساحة سطح كبيرة لامتصاص الألوان والروائح غير المرغوبة من الماء.</div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question" onclick="toggleFaq(this)">
+                    <span>ما علاقة المشروع بمنهج العلوم المتكاملة؟</span>
+                    <i class="fas fa-chevron-down"></i>
+                </button>
+                <div class="faq-answer">يشرح الخواص الفيزيائية للماء والمحاليل وطرق فصل المخاليط والحفاظ على جودة المياه واستدامتها.</div>
+            </div>
+        </section>
+
+        <!-- QR Code -->
+        <section class="card qr-section" id="qr">
+            <div class="card-title" style="justify-content: center;"><i class="fas fa-qrcode"></i> كود الوصول السريع للبروجكت</div>
+            <p>امسح الكود بكاميرا الموبايل لفتح صفحة المشروع مباشرة</p>
+            <div class="qr-frame" id="qrcode"></div>
+            <p style="font-weight: 800; color: var(--gold-accent);">مشروع الطالبة: فاطمة حسام الدين سليمان - فصل 1 / 4</p>
+            <button class="share-btn" onclick="shareProject()"><i class="fas fa-share-alt"></i> مشاركة رابط البروجكت</button>
+        </section>
+
+    </div>
+
+    <footer>
+        تصميم الطالبة: <span>فاطمة حسام الدين سليمان</span> | الفصل: <span>1 / 4</span> 💧
+    </footer>
+
+    <script>
+        // توليد فقاعات مائية عشوائية في الخلفية
+        const bubblesContainer = document.getElementById('bubbles');
+        for (let i = 0; i < 18; i++) {
+            const b = document.createElement('div');
+            b.className = 'bubble';
+            const size = Math.random() * 60 + 20;
+            b.style.width = `${size}px`;
+            b.style.height = `${size}px`;
+            b.style.left = `${Math.random() * 100}%`;
+            b.style.setProperty('--duration', `${Math.random() * 8 + 6}s`);
+            b.style.animationDelay = `${Math.random() * 5}s`;
+            bubblesContainer.appendChild(b);
+        }
+
+        // أنيميشن ظهور البطاقات عند التمرير
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.card').forEach(card => observer.observe(card));
+
+        // محاكاة تفاعلية لعمل الفلتر
+        function runSimulation() {
+            const status = document.getElementById('sim-status');
+            const layers = ['l1', 'l2', 'l3', 'l4'];
+            const messages = [
+                '💧 تمر المياه عبر الزلط: تم حجز الأتربة والحصى الكبير...',
+                '⏳ تمر المياه عبر الرمل: تم ترشيح الرواسب الدقيقة...',
+                '✨ تمر المياه عبر الفحم: جاري امتصاص اللون والرائحة (Adsorption)...',
+                '✅ اكتملت التنقية! المياه خرجت صافية ونقية من طبقة القطن.'
+            ];
+
+            layers.forEach(id => document.getElementById(id).style.boxShadow = 'none');
+            
+            layers.forEach((id, index) => {
+                setTimeout(() => {
+                    const el = document.getElementById(id);
+                    el.style.boxShadow = 'inset 0 0 20px #00f2fe';
+                    status.textContent = messages[index];
+                }, index * 900);
+            });
+        }
+
+        // فتح وغلق الأسئلة
+        function toggleFaq(btn) {
+            btn.parentElement.classList.toggle('open');
+        }
+
+        // توليد QR Code تلقائي لرابط الصفحة الحالي
+        window.onload = () => {
+            new QRCode(document.getElementById("qrcode"), {
+                text: window.location.href,
+                width: 180,
+                height: 180,
+                colorDark: "#030a1c",
+                colorLight: "#ffffff",
+                correctLevel: QRCode.CorrectLevel.H
+            });
+        };
+
+        // زر المشاركة
+        function shareProject() {
+            if (navigator.share) {
+                navigator.share({
+                    title: 'مشروع فلتر تنقية المياه - فاطمة حسام الدين',
+                    url: window.location.href
+                }).catch(() => {});
+            } else {
+                navigator.clipboard.writeText(window.location.href);
+                alert('تم نسخ رابط البروجكت بنجاح!');
+            }
+        }
+    </script>
 </body>
 </html>
