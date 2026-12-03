@@ -4,10 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>فلتر تنقية المياه | مشروع الطالبة فاطمة حسام الدين</title>
-    <!-- خطوط عربية فخمة وأيقونات -->
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- مكتبة توليد QR Code تلقائي -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 
     <style>
@@ -40,7 +38,6 @@
             position: relative;
         }
 
-        /* خلفية فقاعات مائية متحركة */
         .bubbles-container {
             position: fixed;
             inset: 0;
@@ -65,7 +62,6 @@
             100% { transform: translateY(-115vh) scale(1.3); opacity: 0; }
         }
 
-        /* شريط التنقل السريع */
         nav {
             position: sticky;
             top: 15px;
@@ -110,7 +106,6 @@
             color: var(--cyan-glow);
         }
 
-        /* الهيدر الرئيسي */
         header {
             position: relative;
             z-index: 1;
@@ -176,7 +171,6 @@
             box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
         }
 
-        /* حاوية البطاقات */
         .wrap {
             position: relative;
             z-index: 1;
@@ -242,7 +236,6 @@
             border-radius: 6px;
         }
 
-        /* شبكة الأدوات */
         .tools-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
@@ -271,7 +264,6 @@
             font-size: 1.6rem;
         }
 
-        /* خطوات التنفيذ */
         .steps-list {
             display: flex;
             flex-direction: column;
@@ -307,7 +299,7 @@
             font-size: 1.1rem;
         }
 
-        /* محاكي الفلتر التفاعلي */
+        /* محاكي الفلتر التفاعلي المحدث */
         .simulator-box {
             background: rgba(2, 8, 23, 0.7);
             border: 1px solid rgba(0, 242, 254, 0.25);
@@ -317,7 +309,7 @@
         }
 
         .filter-visual {
-            width: 180px;
+            width: 220px;
             margin: 20px auto;
             border: 3px solid rgba(255, 255, 255, 0.3);
             border-radius: 16px 16px 40px 40px;
@@ -327,44 +319,96 @@
         }
 
         .layer {
-            padding: 12px 5px;
+            padding: 14px 8px;
             font-weight: 800;
-            font-size: 0.85rem;
+            font-size: 0.9rem;
             border-bottom: 1px dashed rgba(255, 255, 255, 0.2);
-            transition: 0.4s;
+            transition: all 0.4s ease;
+            cursor: pointer;
+            opacity: 0.65;
+        }
+
+        .layer:hover {
+            opacity: 0.9;
+        }
+
+        .layer.active-layer {
+            opacity: 1;
+            transform: scale(1.03);
+            box-shadow: inset 0 0 22px #00f2fe;
+            border-color: #00f2fe;
         }
 
         .layer-gravel { background: rgba(148, 163, 184, 0.35); color: #f1f5f9; }
         .layer-sand { background: rgba(251, 191, 36, 0.35); color: #fef3c7; }
-        .layer-charcoal { background: rgba(30, 41, 59, 0.9); color: #cbd5e1; }
-        .layer-cotton { background: rgba(255, 255, 255, 0.85); color: #0f172a; border-bottom: none; }
+        .layer-charcoal { background: rgba(30, 41, 59, 0.95); color: #cbd5e1; }
+        .layer-cotton { background: rgba(255, 255, 255, 0.88); color: #0f172a; border-bottom: none; }
+
+        .sim-controls {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 10px;
+        }
 
         .sim-btn {
             background: linear-gradient(135deg, var(--blue-primary), var(--cyan-glow));
             color: #030a1c;
             border: none;
-            padding: 12px 28px;
+            padding: 12px 24px;
             border-radius: 999px;
             font-weight: 900;
-            font-size: 1rem;
+            font-size: 0.98rem;
             cursor: pointer;
-            box-shadow: 0 0 20px rgba(0, 242, 254, 0.4);
+            box-shadow: 0 0 20px rgba(0, 242, 254, 0.35);
             transition: 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .sim-btn.secondary {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--cyan-glow);
+            border: 1px solid var(--cyan-glow);
+            box-shadow: none;
         }
 
         .sim-btn:hover {
-            transform: scale(1.05);
-            box-shadow: 0 0 30px rgba(0, 242, 254, 0.7);
+            transform: scale(1.04);
+        }
+
+        .sim-status-card {
+            margin-top: 18px;
+            background: rgba(0, 242, 254, 0.08);
+            border: 1px solid rgba(0, 242, 254, 0.3);
+            border-radius: 14px;
+            padding: 16px;
+            min-height: 75px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .stage-badge {
+            font-size: 0.8rem;
+            background: rgba(251, 191, 36, 0.2);
+            color: var(--gold-accent);
+            padding: 2px 12px;
+            border-radius: 999px;
+            font-weight: 800;
         }
 
         .sim-status {
-            margin-top: 15px;
             font-weight: 800;
-            color: var(--gold-accent);
-            min-height: 28px;
+            color: #ffffff;
+            font-size: 1.05rem;
+            line-height: 1.6;
         }
 
-        /* مقارنة قبل وبعد */
         .compare-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -404,7 +448,6 @@
             font-size: 0.98rem;
         }
 
-        /* الأسئلة التفاعلية (Accordion) */
         .faq-item {
             background: rgba(255, 255, 255, 0.04);
             border: 1px solid rgba(255, 255, 255, 0.1);
@@ -446,7 +489,6 @@
             transform: rotate(180deg);
         }
 
-        /* صندوق الـ QR Code */
         .qr-section {
             text-align: center;
             background: linear-gradient(135deg, rgba(15, 30, 56, 0.9), rgba(2, 132, 199, 0.25));
@@ -503,10 +545,8 @@
 </head>
 <body>
 
-    <!-- خلفية الفقاعات المتحركة -->
     <div class="bubbles-container" id="bubbles"></div>
 
-    <!-- شريط التنقل -->
     <nav>
         <div class="nav-brand"><i class="fas fa-tint"></i> مشروع العلوم المتكاملة</div>
         <div class="nav-links">
@@ -519,7 +559,6 @@
         </div>
     </nav>
 
-    <!-- الهيدر -->
     <header>
         <div class="glow-icon"><i class="fas fa-water"></i></div>
         <h1>فلتر تنقية المياه</h1>
@@ -532,7 +571,6 @@
 
     <div class="wrap">
 
-        <!-- فكرة المشروع -->
         <section class="card" id="idea">
             <div class="card-title"><i class="fas fa-lightbulb"></i> فكرة المشروع</div>
             <p>
@@ -540,7 +578,6 @@
             </p>
         </section>
 
-        <!-- الأدوات -->
         <section class="card" id="tools">
             <div class="card-title"><i class="fas fa-toolbox"></i> الأدوات المستخدمة</div>
             <div class="tools-grid">
@@ -555,7 +592,6 @@
             </div>
         </section>
 
-        <!-- خطوات التنفيذ -->
         <section class="card" id="steps">
             <div class="card-title"><i class="fas fa-tasks"></i> خطوات التنفيذ</div>
             <div class="steps-list">
@@ -568,23 +604,28 @@
             </div>
         </section>
 
-        <!-- محاكي تفاعلي لطبقات الفلتر -->
+        <!-- محاكي تفاعلي لطبقات الفلتر (بطيء + تحكم يدوي) -->
         <section class="card" id="simulator">
             <div class="card-title"><i class="fas fa-flask"></i> جرب عمل الفلتر تفاعلياً</div>
             <div class="simulator-box">
-                <p>اضغط على الزر لمحاكاة مرور المياه المعكرة عبر طبقات الفلتر بالترتيب:</p>
+                <p>اضغط على <b>«تشغيل تلقائي»</b> (كل مرحلة 3.5 ثواني) أو اضغط على أي طبقة / زر <b>«المرحلة التالية»</b> للقراءة براحتك:</p>
                 <div class="filter-visual">
-                    <div class="layer layer-gravel" id="l1">🪨 طبقة الزلط (حجز الشوائب الكبيرة)</div>
-                    <div class="layer layer-sand" id="l2">🏖️ طبقة الرمل (حجز الرواسب الدقيقة)</div>
-                    <div class="layer layer-charcoal" id="l3">⚫ طبقة الفحم (امتصاص اللون والرائحة)</div>
-                    <div class="layer layer-cotton" id="l4">🧶 القطن والقماش (الترشيح النهائي)</div>
+                    <div class="layer layer-gravel" id="l1" onclick="selectStage(0)">🪨 1. طبقة الزلط</div>
+                    <div class="layer layer-sand" id="l2" onclick="selectStage(1)">🏖️ 2. طبقة الرمل</div>
+                    <div class="layer layer-charcoal" id="l3" onclick="selectStage(2)">⚫ 3. طبقة الفحم</div>
+                    <div class="layer layer-cotton" id="l4" onclick="selectStage(3)">🧶 4. القطن والقماش</div>
                 </div>
-                <button class="sim-btn" onclick="runSimulation()"><i class="fas fa-play"></i> ابدأ تنقية المياه</button>
-                <div class="sim-status" id="sim-status">جاهز للتجربة...</div>
+                <div class="sim-controls">
+                    <button class="sim-btn" onclick="runSimulation()"><i class="fas fa-play"></i> تشغيل تلقائي بطيء</button>
+                    <button class="sim-btn secondary" onclick="nextStage()"><i class="fas fa-step-forward"></i> المرحلة التالية</button>
+                </div>
+                <div class="sim-status-card">
+                    <span class="stage-badge" id="stage-badge">اضغط للبدء</span>
+                    <div class="sim-status" id="sim-status">جاهز للتجربة... اختر التشغيل التلقائي أو اضغط على أي طبقة.</div>
+                </div>
             </div>
         </section>
 
-        <!-- النتيجة -->
         <section class="card" id="result">
             <div class="card-title"><i class="fas fa-microscope"></i> النتيجة والملاحظة</div>
             <div class="compare-grid">
@@ -602,18 +643,16 @@
             </div>
         </section>
 
-        <!-- التفسير العلمي -->
         <section class="card" id="science">
             <div class="card-title"><i class="fas fa-atom"></i> التفسير العلمي</div>
             <div class="steps-list">
-                <div class="step-box"><div class="step-num"><i class="fas fa-cubes"></i></div><div><b>الزلط:</b> يعمل كـمصفاة أولية لاحتجاز الشوائب والأجسام الكبيرة.</div></div>
+                <div class="step-box"><div class="step-num"><i class="fas fa-cubes"></i></div><div><b>الزلط:</b> يعمل كمصفاة أولية لاحتجاز الشوائب والأجسام الكبيرة.</div></div>
                 <div class="step-box"><div class="step-num"><i class="fas fa-filter"></i></div><div><b>الرمل:</b> مسامه الضيقة تحجز الشوائب والرواسب الصغيرة العالقة.</div></div>
                 <div class="step-box"><div class="step-num"><i class="fas fa-magnet"></i></div><div><b>الفحم:</b> يمتص اللون والرائحة والمواد الكيميائية بعملية تُسمى <span class="highlight">Adsorption (الامتزاز)</span>.</div></div>
             </div>
             <p style="margin-top: 15px;">🌱 <b>الارتباط بالمنهج:</b> يوضح المشروع الخواص الفيزيائية للمياه والمحاليل ودور التكنولوجيا البسيطة في استدامة الموارد المائية.</p>
         </section>
 
-        <!-- أسئلة ممكن تتسأل -->
         <section class="card" id="faq">
             <div class="card-title"><i class="fas fa-question-circle"></i> أسئلة المناقشة والتقييم</div>
             <div class="faq-item open">
@@ -639,7 +678,6 @@
             </div>
         </section>
 
-        <!-- QR Code -->
         <section class="card qr-section" id="qr">
             <div class="card-title" style="justify-content: center;"><i class="fas fa-qrcode"></i> كود الوصول السريع للبروجكت</div>
             <p>امسح الكود بكاميرا الموبايل لفتح صفحة المشروع مباشرة</p>
@@ -655,7 +693,6 @@
     </footer>
 
     <script>
-        // توليد فقاعات مائية عشوائية في الخلفية
         const bubblesContainer = document.getElementById('bubbles');
         for (let i = 0; i < 18; i++) {
             const b = document.createElement('div');
@@ -669,7 +706,6 @@
             bubblesContainer.appendChild(b);
         }
 
-        // أنيميشن ظهور البطاقات عند التمرير
         const observer = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
                 if (entry.isIntersecting) {
@@ -680,34 +716,75 @@
 
         document.querySelectorAll('.card').forEach(card => observer.observe(card));
 
-        // محاكاة تفاعلية لعمل الفلتر
-        function runSimulation() {
-            const status = document.getElementById('sim-status');
-            const layers = ['l1', 'l2', 'l3', 'l4'];
-            const messages = [
-                '💧 تمر المياه عبر الزلط: تم حجز الأتربة والحصى الكبير...',
-                '⏳ تمر المياه عبر الرمل: تم ترشيح الرواسب الدقيقة...',
-                '✨ تمر المياه عبر الفحم: جاري امتصاص اللون والرائحة (Adsorption)...',
-                '✅ اكتملت التنقية! المياه خرجت صافية ونقية من طبقة القطن.'
-            ];
+        // إعدادات مراحل المحاكي البطيء والتفاعلي
+        const layers = ['l1', 'l2', 'l3', 'l4'];
+        const stagesData = [
+            {
+                badge: 'المرحلة 1 من 4 — الزلط',
+                text: '💧 تمر المياه المعكرة أولاً عبر الزلط الصغير، فيقوم بحجز الأتربة الخشنة والحصى والشوائب كبيرة الحجم.'
+            },
+            {
+                badge: 'المرحلة 2 من 4 — الرمل',
+                text: '⏳ تنزل المياه إلى طبقة الرمل النظيف، وبفضل مسامه الضيقة يتم ترشيح الرواسب والرمال الدقيقة العالقة.'
+            },
+            {
+                badge: 'المرحلة 3 من 4 — الفحم',
+                text: '✨ تصل المياه للفحم، فتقوم مسامه الدقيقة بامتصاص اللون والرائحة بعملية علمية تُسمى (Adsorption).'
+            },
+            {
+                badge: 'المرحلة 4 من 4 — القطن والقماش (النهاية)',
+                text: '✅ تمر المياه أخيراً عبر القطن والقماش لمنع نزول أي ذرات فحم، وتخرج صافية ونقية في الكوب!'
+            }
+        ];
 
-            layers.forEach(id => document.getElementById(id).style.boxShadow = 'none');
-            
-            layers.forEach((id, index) => {
-                setTimeout(() => {
-                    const el = document.getElementById(id);
-                    el.style.boxShadow = 'inset 0 0 20px #00f2fe';
-                    status.textContent = messages[index];
-                }, index * 900);
+        let currentStage = -1;
+        let simTimer = null;
+
+        function renderStage(index) {
+            layers.forEach((id, i) => {
+                const el = document.getElementById(id);
+                if (i === index) {
+                    el.classList.add('active-layer');
+                } else {
+                    el.classList.remove('active-layer');
+                }
             });
+            document.getElementById('stage-badge').textContent = stagesData[index].badge;
+            document.getElementById('sim-status').textContent = stagesData[index].text;
         }
 
-        // فتح وغلق الأسئلة
+        function selectStage(index) {
+            clearInterval(simTimer);
+            currentStage = index;
+            renderStage(currentStage);
+        }
+
+        function nextStage() {
+            clearInterval(simTimer);
+            currentStage = (currentStage + 1) % layers.length;
+            renderStage(currentStage);
+        }
+
+        function runSimulation() {
+            clearInterval(simTimer);
+            currentStage = 0;
+            renderStage(currentStage);
+
+            // كل مرحلة تأخذ 3.5 ثواني (3500ms) للقراءة المريحة
+            simTimer = setInterval(() => {
+                currentStage++;
+                if (currentStage < layers.length) {
+                    renderStage(currentStage);
+                } else {
+                    clearInterval(simTimer);
+                }
+            }, 3500);
+        }
+
         function toggleFaq(btn) {
             btn.parentElement.classList.toggle('open');
         }
 
-        // توليد QR Code تلقائي لرابط الصفحة الحالي
         window.onload = () => {
             new QRCode(document.getElementById("qrcode"), {
                 text: window.location.href,
@@ -719,7 +796,6 @@
             });
         };
 
-        // زر المشاركة
         function shareProject() {
             if (navigator.share) {
                 navigator.share({
