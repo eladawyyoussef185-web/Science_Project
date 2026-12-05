@@ -3,23 +3,22 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>فلتر تنقية المياه | مشروع الطالبة فاطمة حسام الدين</title>
+    <title>طبقات الأرض (Layers of the Earth) | مشروع الطالبة فاطمة حسام الدين</title>
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 
     <style>
         :root {
-            --bg-dark: #030a1c;
-            --bg-gradient: radial-gradient(circle at top right, #0a2540 0%, #030a1c 60%, #010409 100%);
-            --cyan-glow: #00f2fe;
-            --blue-primary: #0ea5e9;
-            --blue-deep: #0284c7;
+            --bg-dark: #09050f;
+            --bg-gradient: radial-gradient(circle at top right, #2a1215 0%, #0d0814 55%, #050308 100%);
+            --lava-glow: #ff6b35;
+            --amber-primary: #f59e0b;
             --gold-accent: #fbbf24;
-            --glass-bg: rgba(15, 30, 56, 0.72);
-            --glass-border: rgba(0, 242, 254, 0.22);
+            --glass-bg: rgba(28, 18, 24, 0.78);
+            --glass-border: rgba(255, 107, 53, 0.25);
             --text-main: #f8fafc;
-            --text-muted: #94a3b8;
+            --text-muted: #cbd5e1;
         }
 
         * {
@@ -38,7 +37,8 @@
             position: relative;
         }
 
-        .bubbles-container {
+        /* خلفية جزيئات حرارية ونجوم متحركة */
+        .particles-container {
             position: fixed;
             inset: 0;
             pointer-events: none;
@@ -46,29 +46,29 @@
             overflow: hidden;
         }
 
-        .bubble {
+        .spark {
             position: absolute;
-            bottom: -100px;
-            background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.4), rgba(0, 242, 254, 0.1));
-            border: 1px solid rgba(0, 242, 254, 0.3);
+            bottom: -50px;
+            background: radial-gradient(circle, #fbbf24 0%, #ff6b35 60%, transparent 100%);
             border-radius: 50%;
-            animation: rise var(--duration) infinite ease-in;
+            animation: floatSpark var(--duration) infinite ease-in;
         }
 
-        @keyframes rise {
+        @keyframes floatSpark {
             0% { transform: translateY(0) scale(1); opacity: 0; }
-            20% { opacity: 0.7; }
-            80% { opacity: 0.5; }
-            100% { transform: translateY(-115vh) scale(1.3); opacity: 0; }
+            25% { opacity: 0.8; }
+            80% { opacity: 0.4; }
+            100% { transform: translateY(-110vh) scale(0.4); opacity: 0; }
         }
 
+        /* شريط التنقل */
         nav {
             position: sticky;
             top: 15px;
             z-index: 100;
             max-width: 960px;
             margin: 15px auto 0;
-            background: rgba(10, 25, 47, 0.85);
+            background: rgba(22, 12, 18, 0.88);
             backdrop-filter: blur(16px);
             border: 1px solid var(--glass-border);
             border-radius: 999px;
@@ -76,12 +76,12 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
         }
 
         .nav-brand {
             font-weight: 900;
-            color: var(--cyan-glow);
+            color: var(--lava-glow);
             display: flex;
             align-items: center;
             gap: 8px;
@@ -103,9 +103,10 @@
         }
 
         .nav-links a:hover {
-            color: var(--cyan-glow);
+            color: var(--gold-accent);
         }
 
+        /* الهيدر */
         header {
             position: relative;
             z-index: 1;
@@ -116,29 +117,29 @@
         }
 
         .glow-icon {
-            width: 85px;
-            height: 85px;
+            width: 90px;
+            height: 90px;
             margin: 0 auto 20px;
-            background: linear-gradient(135deg, var(--blue-primary), var(--cyan-glow));
+            background: linear-gradient(135deg, #d97706, #dc2626);
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 2.6rem;
-            color: #030a1c;
-            box-shadow: 0 0 35px rgba(0, 242, 254, 0.5);
-            animation: pulseGlow 3s infinite alternate;
+            font-size: 2.8rem;
+            color: #fff;
+            box-shadow: 0 0 35px rgba(255, 107, 53, 0.55);
+            animation: pulseEarth 3s infinite alternate;
         }
 
-        @keyframes pulseGlow {
-            from { box-shadow: 0 0 20px rgba(0, 242, 254, 0.4); transform: translateY(0); }
-            to { box-shadow: 0 0 45px rgba(0, 242, 254, 0.85); transform: translateY(-6px); }
+        @keyframes pulseEarth {
+            from { box-shadow: 0 0 20px rgba(255, 107, 53, 0.4); transform: translateY(0); }
+            to { box-shadow: 0 0 45px rgba(251, 191, 36, 0.8); transform: translateY(-6px); }
         }
 
         header h1 {
-            font-size: 2.8rem;
+            font-size: 2.7rem;
             font-weight: 900;
-            background: linear-gradient(90deg, #ffffff, var(--cyan-glow), #ffffff);
+            background: linear-gradient(90deg, #ffffff, var(--gold-accent), var(--lava-glow), #ffffff);
             background-size: 200% auto;
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
@@ -153,7 +154,7 @@
         header p {
             font-size: 1.15rem;
             color: var(--text-muted);
-            font-weight: 600;
+            font-weight: 700;
         }
 
         .student-badge {
@@ -168,9 +169,10 @@
             color: var(--gold-accent);
             font-weight: 800;
             font-size: 1.05rem;
-            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
         }
 
+        /* الحاوية */
         .wrap {
             position: relative;
             z-index: 1;
@@ -188,7 +190,7 @@
             border: 1px solid var(--glass-border);
             border-radius: 24px;
             padding: 30px;
-            box-shadow: 0 18px 45px rgba(0, 0, 0, 0.45);
+            box-shadow: 0 18px 45px rgba(0, 0, 0, 0.5);
             opacity: 0;
             transform: translateY(30px);
             transition: opacity 0.7s ease, transform 0.7s ease, border-color 0.3s ease;
@@ -200,7 +202,7 @@
         }
 
         .card:hover {
-            border-color: rgba(0, 242, 254, 0.55);
+            border-color: rgba(251, 191, 36, 0.55);
         }
 
         .card-title {
@@ -209,14 +211,15 @@
             gap: 12px;
             font-size: 1.55rem;
             font-weight: 900;
-            color: var(--cyan-glow);
+            color: var(--gold-accent);
             margin-bottom: 18px;
             border-bottom: 1px solid rgba(255, 255, 255, 0.08);
             padding-bottom: 12px;
         }
 
         .card-title i {
-            background: rgba(0, 242, 254, 0.15);
+            background: rgba(255, 107, 53, 0.18);
+            color: var(--lava-glow);
             padding: 10px;
             border-radius: 12px;
             font-size: 1.2rem;
@@ -225,17 +228,18 @@
         p {
             line-height: 1.8;
             font-size: 1.05rem;
-            color: #e2e8f0;
+            color: #f1f5f9;
         }
 
         .highlight {
-            color: var(--cyan-glow);
+            color: var(--gold-accent);
             font-weight: 800;
-            background: rgba(0, 242, 254, 0.12);
+            background: rgba(251, 191, 36, 0.14);
             padding: 2px 8px;
             border-radius: 6px;
         }
 
+        /* الأدوات */
         .tools-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
@@ -255,15 +259,14 @@
         }
 
         .tool-item:hover {
-            background: rgba(0, 242, 254, 0.12);
-            border-color: var(--cyan-glow);
+            background: rgba(255, 107, 53, 0.14);
+            border-color: var(--lava-glow);
             transform: translateY(-4px);
         }
 
-        .tool-emoji {
-            font-size: 1.6rem;
-        }
+        .tool-emoji { font-size: 1.6rem; }
 
+        /* خطوات التنفيذ */
         .steps-list {
             display: flex;
             flex-direction: column;
@@ -275,22 +278,22 @@
             align-items: center;
             gap: 16px;
             background: rgba(255, 255, 255, 0.03);
-            border-right: 4px solid var(--cyan-glow);
+            border-right: 4px solid var(--lava-glow);
             border-radius: 14px;
             padding: 16px 20px;
             transition: 0.3s;
         }
 
         .step-box:hover {
-            background: rgba(0, 242, 254, 0.08);
+            background: rgba(255, 107, 53, 0.1);
             transform: translateX(-6px);
         }
 
         .step-num {
             min-width: 38px;
             height: 38px;
-            background: linear-gradient(135deg, var(--blue-primary), var(--cyan-glow));
-            color: #030a1c;
+            background: linear-gradient(135deg, var(--amber-primary), var(--lava-glow));
+            color: #09050f;
             font-weight: 900;
             border-radius: 50%;
             display: flex;
@@ -299,50 +302,85 @@
             font-size: 1.1rem;
         }
 
-        /* محاكي الفلتر التفاعلي المحدث */
+        /* محاكي طبقات الأرض التفاعلي */
         .simulator-box {
-            background: rgba(2, 8, 23, 0.7);
-            border: 1px solid rgba(0, 242, 254, 0.25);
+            background: rgba(10, 5, 15, 0.75);
+            border: 1px solid rgba(255, 107, 53, 0.3);
             border-radius: 20px;
             padding: 25px;
             text-align: center;
         }
 
-        .filter-visual {
-            width: 220px;
-            margin: 20px auto;
-            border: 3px solid rgba(255, 255, 255, 0.3);
-            border-radius: 16px 16px 40px 40px;
-            overflow: hidden;
+        .earth-visual {
+            width: 260px;
+            height: 260px;
+            margin: 22px auto;
+            border-radius: 50%;
             position: relative;
-            background: rgba(255, 255, 255, 0.05);
-        }
-
-        .layer {
-            padding: 14px 8px;
-            font-weight: 800;
-            font-size: 0.9rem;
-            border-bottom: 1px dashed rgba(255, 255, 255, 0.2);
-            transition: all 0.4s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
             cursor: pointer;
-            opacity: 0.65;
+            box-shadow: 0 0 35px rgba(0, 0, 0, 0.7);
         }
 
-        .layer:hover {
-            opacity: 0.9;
+        .earth-ring {
+            position: absolute;
+            border-radius: 50%;
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+            padding-top: 6px;
+            font-size: 0.75rem;
+            font-weight: 900;
+            transition: all 0.4s ease;
+            border: 2px solid rgba(255, 255, 255, 0.18);
         }
 
-        .layer.active-layer {
-            opacity: 1;
-            transform: scale(1.03);
-            box-shadow: inset 0 0 22px #00f2fe;
-            border-color: #00f2fe;
+        /* 1. القشرة الأرضية Crust */
+        .ring-crust {
+            width: 260px;
+            height: 260px;
+            background: radial-gradient(circle, #1e3a8a 60%, #15803d 85%, #78350f 100%);
+            color: #ffffff;
+            z-index: 1;
         }
 
-        .layer-gravel { background: rgba(148, 163, 184, 0.35); color: #f1f5f9; }
-        .layer-sand { background: rgba(251, 191, 36, 0.35); color: #fef3c7; }
-        .layer-charcoal { background: rgba(30, 41, 59, 0.95); color: #cbd5e1; }
-        .layer-cotton { background: rgba(255, 255, 255, 0.88); color: #0f172a; border-bottom: none; }
+        /* 2. الوشاح Mantle */
+        .ring-mantle {
+            width: 210px;
+            height: 210px;
+            background: linear-gradient(135deg, #b91c1c, #ea580c);
+            color: #fef3c7;
+            z-index: 2;
+        }
+
+        /* 3. اللب الخارجي Outer Core */
+        .ring-outer {
+            width: 145px;
+            height: 145px;
+            background: linear-gradient(135deg, #f59e0b, #f97316);
+            color: #1e1b4b;
+            z-index: 3;
+        }
+
+        /* 4. اللب الداخلي Inner Core */
+        .ring-inner {
+            width: 80px;
+            height: 80px;
+            background: radial-gradient(circle, #ffffff 10%, #fef08a 60%, #f59e0b 100%);
+            color: #09050f;
+            align-items: center;
+            padding-top: 0;
+            text-align: center;
+            z-index: 4;
+        }
+
+        .earth-ring.active-ring {
+            box-shadow: 0 0 25px #fbbf24, inset 0 0 15px #ffffff;
+            border: 3px solid #ffffff;
+            transform: scale(1.04);
+        }
 
         .sim-controls {
             display: flex;
@@ -353,15 +391,15 @@
         }
 
         .sim-btn {
-            background: linear-gradient(135deg, var(--blue-primary), var(--cyan-glow));
-            color: #030a1c;
+            background: linear-gradient(135deg, var(--amber-primary), var(--lava-glow));
+            color: #09050f;
             border: none;
             padding: 12px 24px;
             border-radius: 999px;
             font-weight: 900;
             font-size: 0.98rem;
             cursor: pointer;
-            box-shadow: 0 0 20px rgba(0, 242, 254, 0.35);
+            box-shadow: 0 0 20px rgba(255, 107, 53, 0.35);
             transition: 0.3s;
             display: inline-flex;
             align-items: center;
@@ -370,22 +408,20 @@
 
         .sim-btn.secondary {
             background: rgba(255, 255, 255, 0.1);
-            color: var(--cyan-glow);
-            border: 1px solid var(--cyan-glow);
+            color: var(--gold-accent);
+            border: 1px solid var(--gold-accent);
             box-shadow: none;
         }
 
-        .sim-btn:hover {
-            transform: scale(1.04);
-        }
+        .sim-btn:hover { transform: scale(1.04); }
 
         .sim-status-card {
             margin-top: 18px;
-            background: rgba(0, 242, 254, 0.08);
-            border: 1px solid rgba(0, 242, 254, 0.3);
+            background: rgba(255, 107, 53, 0.1);
+            border: 1px solid rgba(255, 107, 53, 0.35);
             border-radius: 14px;
             padding: 16px;
-            min-height: 75px;
+            min-height: 85px;
             display: flex;
             flex-direction: column;
             justify-content: center;
@@ -394,10 +430,10 @@
         }
 
         .stage-badge {
-            font-size: 0.8rem;
+            font-size: 0.85rem;
             background: rgba(251, 191, 36, 0.2);
             color: var(--gold-accent);
-            padding: 2px 12px;
+            padding: 3px 14px;
             border-radius: 999px;
             font-weight: 800;
         }
@@ -409,45 +445,27 @@
             line-height: 1.6;
         }
 
-        .compare-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 18px;
-            margin-bottom: 18px;
+        /* جدول مقارنة الطبقات */
+        .layers-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+            font-size: 0.95rem;
         }
 
-        .compare-card {
-            padding: 28px 20px;
-            border-radius: 18px;
+        .layers-table th, .layers-table td {
+            padding: 12px 10px;
+            border: 1px solid rgba(255, 255, 255, 0.12);
             text-align: center;
+        }
+
+        .layers-table th {
+            background: rgba(255, 107, 53, 0.2);
+            color: var(--gold-accent);
             font-weight: 900;
-            font-size: 1.25rem;
-            position: relative;
-            overflow: hidden;
         }
 
-        .dirty-water {
-            background: linear-gradient(135deg, #78350f, #92400e);
-            border: 1px solid #b45309;
-            color: #fef3c7;
-        }
-
-        .clean-water {
-            background: linear-gradient(135deg, #0284c7, #06b6d4);
-            border: 1px solid var(--cyan-glow);
-            color: #ffffff;
-            box-shadow: 0 0 25px rgba(6, 182, 212, 0.35);
-        }
-
-        .warning-note {
-            background: rgba(245, 158, 11, 0.12);
-            border: 1px solid rgba(245, 158, 11, 0.4);
-            border-radius: 14px;
-            padding: 14px 18px;
-            color: #fde68a;
-            font-size: 0.98rem;
-        }
-
+        /* الأسئلة التفاعلية */
         .faq-item {
             background: rgba(255, 255, 255, 0.04);
             border: 1px solid rgba(255, 255, 255, 0.1);
@@ -481,17 +499,16 @@
         }
 
         .faq-item.open .faq-answer {
-            max-height: 150px;
+            max-height: 160px;
             padding: 0 20px 16px;
         }
 
-        .faq-item.open .faq-question i {
-            transform: rotate(180deg);
-        }
+        .faq-item.open .faq-question i { transform: rotate(180deg); }
 
+        /* QR Code */
         .qr-section {
             text-align: center;
-            background: linear-gradient(135deg, rgba(15, 30, 56, 0.9), rgba(2, 132, 199, 0.25));
+            background: linear-gradient(135deg, rgba(28, 18, 24, 0.9), rgba(234, 88, 12, 0.25));
         }
 
         .qr-frame {
@@ -499,16 +516,16 @@
             background: #ffffff;
             padding: 16px;
             border-radius: 20px;
-            border: 4px solid var(--cyan-glow);
-            box-shadow: 0 0 30px rgba(0, 242, 254, 0.35);
+            border: 4px solid var(--gold-accent);
+            box-shadow: 0 0 30px rgba(251, 191, 36, 0.35);
             margin: 15px 0;
         }
 
         .share-btn {
             margin-top: 12px;
             background: rgba(255, 255, 255, 0.1);
-            border: 1px solid var(--cyan-glow);
-            color: var(--cyan-glow);
+            border: 1px solid var(--gold-accent);
+            color: var(--gold-accent);
             padding: 10px 22px;
             border-radius: 999px;
             font-weight: 800;
@@ -517,8 +534,8 @@
         }
 
         .share-btn:hover {
-            background: var(--cyan-glow);
-            color: #030a1c;
+            background: var(--gold-accent);
+            color: #09050f;
         }
 
         footer {
@@ -532,23 +549,22 @@
         }
 
         footer span {
-            color: var(--cyan-glow);
+            color: var(--gold-accent);
             font-weight: 900;
         }
 
         @media (max-width: 650px) {
             header h1 { font-size: 2rem; }
-            .compare-grid { grid-template-columns: 1fr; }
             .nav-links { display: none; }
         }
     </style>
 </head>
 <body>
 
-    <div class="bubbles-container" id="bubbles"></div>
+    <div class="particles-container" id="particles"></div>
 
     <nav>
-        <div class="nav-brand"><i class="fas fa-tint"></i> مشروع العلوم المتكاملة</div>
+        <div class="nav-brand"><i class="fas fa-globe-africa"></i> مشروع العلوم المتكاملة</div>
         <div class="nav-links">
             <a href="#idea">الفكرة</a>
             <a href="#tools">الأدوات</a>
@@ -560,9 +576,9 @@
     </nav>
 
     <header>
-        <div class="glow-icon"><i class="fas fa-water"></i></div>
-        <h1>فلتر تنقية المياه</h1>
-        <p>Water Purification Filter | علوم متكاملة - الوحدة الأولى</p>
+        <div class="glow-icon"><i class="fas fa-globe-americas"></i></div>
+        <h1>طبقات الأرض (Layers of the Earth)</h1>
+        <p>Earth's Internal Structure | علوم متكاملة - الغلاف الصخري والجيولوجيا</p>
         <div class="student-badge">
             <i class="fas fa-user-graduate"></i>
             <span>تصميم الطالبة: فاطمة حسام الدين سليمان &nbsp;|&nbsp; الفصل: 1 / 4</span>
@@ -571,113 +587,125 @@
 
     <div class="wrap">
 
+        <!-- فكرة المشروع -->
         <section class="card" id="idea">
             <div class="card-title"><i class="fas fa-lightbulb"></i> فكرة المشروع</div>
             <p>
-                قمنا بإحضار مياه معكرة تحتوي على أتربة وشوائب عالقة، وصممنا فلتر تنقية باستخدام خامات بسيطة متوفرة في المنزل، لتمر المياه عبر طبقاته وتخرج أنقى وأوضح بشكل ملحوظ. تُعرف هذه العملية علمياً باسم <span class="highlight">Filtration (الترشيح)</span>.
+                صممنا نموذجاً مجسماً ثلاثي الأبعاد يوضح التركيب الداخلي لكوكب الأرض وطبقاته الأربع الرئيسية من الخارج إلى الداخل، لفهم كيف تتغير الحالة الفيزيائية ودرجة الحرارة والكثافة مع العمق. يُعرف هذا الموضوع في المنهج باسم <span class="highlight">Layers of the Earth (طبقات الأرض)</span>.
             </p>
         </section>
 
+        <!-- الأدوات -->
         <section class="card" id="tools">
-            <div class="card-title"><i class="fas fa-toolbox"></i> الأدوات المستخدمة</div>
+            <div class="card-title"><i class="fas fa-toolbox"></i> الأدوات والخامات المستخدمة</div>
             <div class="tools-grid">
-                <div class="tool-item"><span class="tool-emoji">🍼</span> إزازة بلاستيك فاضية</div>
-                <div class="tool-item"><span class="tool-emoji">✂️</span> مقص</div>
-                <div class="tool-item"><span class="tool-emoji">🧶</span> قطن طبي وقماشة</div>
-                <div class="tool-item"><span class="tool-emoji">🏖️</span> رمل نضيف</div>
-                <div class="tool-item"><span class="tool-emoji">🪨</span> زلط صغير</div>
-                <div class="tool-item"><span class="tool-emoji">⚫</span> فحم</div>
-                <div class="tool-item"><span class="tool-emoji">🥤</span> مية معكرة</div>
-                <div class="tool-item"><span class="tool-emoji">🥛</span> كوباية نضيفة</div>
+                <div class="tool-item"><span class="tool-emoji">⚽</span> كرة فوم (فلين) كبيرة</div>
+                <div class="tool-item"><span class="tool-emoji">🔪</span> قاطع (كتر) لتفريغ الربع</div>
+                <div class="tool-item"><span class="tool-emoji">🎨</span> ألوان أكريليك (أزرق، أخضر، أحمر، برتقالي، أصفر)</div>
+                <div class="tool-item"><span class="tool-emoji">🖌️</span> فرش تلوين</div>
+                <div class="tool-item"><span class="tool-emoji">📌</span> دبابيس وبطاقات تعريف</div>
+                <div class="tool-item"><span class="tool-emoji">🪵</span> قاعدة خشبية أو كرتون مقوى</div>
             </div>
         </section>
 
+        <!-- خطوات التنفيذ -->
         <section class="card" id="steps">
-            <div class="card-title"><i class="fas fa-tasks"></i> خطوات التنفيذ</div>
+            <div class="card-title"><i class="fas fa-tasks"></i> خطوات تنفيذ النموذج</div>
             <div class="steps-list">
-                <div class="step-box"><div class="step-num">1</div><div>قطعت الإزازة من النص وخليت الجزء اللي فوق زي القمع.</div></div>
-                <div class="step-box"><div class="step-num">2</div><div>حطيت قطن وقماشة في بوق الإزازة عشان تسدها وتمنع نزول الفحم.</div></div>
-                <div class="step-box"><div class="step-num">3</div><div>حطيت طبقة فحم مطحون كأول طبقة تنقية.</div></div>
-                <div class="step-box"><div class="step-num">4</div><div>حطيت طبقة رمل نضيف فوق طبقة الفحم.</div></div>
-                <div class="step-box"><div class="step-num">5</div><div>حطيت طبقة زلط صغير فوق الرمل.</div></div>
-                <div class="step-box"><div class="step-num">6</div><div>صبيت المية المعكرة بالراحة من فوق، ونزلت نضيفة في الكوباية.</div></div>
+                <div class="step-box"><div class="step-num">1</div><div>أحضرنا كرة فوم كبيرة وقصصنا ربعها بدقة لإظهار القطاع الداخلي للأرض.</div></div>
+                <div class="step-box"><div class="step-num">2</div><div>رسمنا دوائر متداخلة على الجزء المقطوع لتحديد حدود الطبقات الأربع.</div></div>
+                <div class="step-box"><div class="step-num">3</div><div>لونا السطح الخارجي بالأزرق والأخضر ليمثل المحيطات والقارات (<span class="highlight">Crust</span>).</div></div>
+                <div class="step-box"><div class="step-num">4</div><div>لونا الطبقة الثانية باللون الأحمر الداكن لتمثيل الوشاح (<span class="highlight">Mantle</span>).</div></div>
+                <div class="step-box"><div class="step-num">5</div><div>لونا الطبقة الثالثة بالبرتقالي (<span class="highlight">Outer Core</span>) والمركز بالأصفر المضيء (<span class="highlight">Inner Core</span>).</div></div>
+                <div class="step-box"><div class="step-num">6</div><div>ثبتنا الكرة على قاعدة ووضعنا بطاقات توضيحية لاسم كل طبقة وخصائصها.</div></div>
             </div>
         </section>
 
-        <!-- محاكي تفاعلي لطبقات الفلتر (بطيء + تحكم يدوي) -->
+        <!-- محاكي طبقات الأرض التفاعلي (بطيء + يدوي) -->
         <section class="card" id="simulator">
-            <div class="card-title"><i class="fas fa-flask"></i> جرب عمل الفلتر تفاعلياً</div>
+            <div class="card-title"><i class="fas fa-layer-group"></i> استكشف طبقات الأرض تفاعلياً</div>
             <div class="simulator-box">
-                <p>اضغط على <b>«تشغيل تلقائي»</b> (كل مرحلة 3.5 ثواني) أو اضغط على أي طبقة / زر <b>«المرحلة التالية»</b> للقراءة براحتك:</p>
-                <div class="filter-visual">
-                    <div class="layer layer-gravel" id="l1" onclick="selectStage(0)">🪨 1. طبقة الزلط</div>
-                    <div class="layer layer-sand" id="l2" onclick="selectStage(1)">🏖️ 2. طبقة الرمل</div>
-                    <div class="layer layer-charcoal" id="l3" onclick="selectStage(2)">⚫ 3. طبقة الفحم</div>
-                    <div class="layer layer-cotton" id="l4" onclick="selectStage(3)">🧶 4. القطن والقماش</div>
+                <p>اضغط على <b>«عرض تلقائي بطيء»</b> (3.5 ثواني لكل طبقة) أو اضغط على أي طبقة في الرسم مباشرة:</p>
+                <div class="earth-visual">
+                    <div class="earth-ring ring-crust" id="r0" onclick="selectLayer(0)">1. Crust (القشرة)</div>
+                    <div class="earth-ring ring-mantle" id="r1" onclick="selectLayer(1)">2. Mantle (الوشاح)</div>
+                    <div class="earth-ring ring-outer" id="r2" onclick="selectLayer(2)">3. Outer Core</div>
+                    <div class="earth-ring ring-inner" id="r3" onclick="selectLayer(3)">4. Inner Core</div>
                 </div>
                 <div class="sim-controls">
-                    <button class="sim-btn" onclick="runSimulation()"><i class="fas fa-play"></i> تشغيل تلقائي بطيء</button>
-                    <button class="sim-btn secondary" onclick="nextStage()"><i class="fas fa-step-forward"></i> المرحلة التالية</button>
+                    <button class="sim-btn" onclick="runSimulation()"><i class="fas fa-play"></i> عرض تلقائي بطيء</button>
+                    <button class="sim-btn secondary" onclick="nextLayer()"><i class="fas fa-step-forward"></i> الطبقة التالية</button>
                 </div>
                 <div class="sim-status-card">
-                    <span class="stage-badge" id="stage-badge">اضغط للبدء</span>
-                    <div class="sim-status" id="sim-status">جاهز للتجربة... اختر التشغيل التلقائي أو اضغط على أي طبقة.</div>
+                    <span class="stage-badge" id="stage-badge">اضغط للاستكشاف</span>
+                    <div class="sim-status" id="sim-status">اختر العرض التلقائي أو اضغط على أي طبقة من الخارج للداخل.</div>
                 </div>
             </div>
         </section>
 
-        <section class="card" id="result">
-            <div class="card-title"><i class="fas fa-microscope"></i> النتيجة والملاحظة</div>
-            <div class="compare-grid">
-                <div class="compare-card dirty-water">
-                    <i class="fas fa-times-circle" style="font-size: 2rem; margin-bottom: 8px; display: block;"></i>
-                    قبل التنقية<br><small>مية معكرة بالتراب 😖</small>
-                </div>
-                <div class="compare-card clean-water">
-                    <i class="fas fa-check-circle" style="font-size: 2rem; margin-bottom: 8px; display: block;"></i>
-                    بعد التنقية<br><small>مية أنضف وأوضح ✨</small>
-                </div>
-            </div>
-            <div class="warning-note">
-                <i class="fas fa-exclamation-triangle"></i> <b>ملحوظة علمية هامة:</b> المية بقت أنضف فيزيائياً، بس مش صالحة للشرب على طول، لازم تتغلي الأول عشان نقتل البكتيريا والميكروبات.
-            </div>
-        </section>
-
+        <!-- التفسير العلمي والجدول -->
         <section class="card" id="science">
-            <div class="card-title"><i class="fas fa-atom"></i> التفسير العلمي</div>
-            <div class="steps-list">
-                <div class="step-box"><div class="step-num"><i class="fas fa-cubes"></i></div><div><b>الزلط:</b> يعمل كمصفاة أولية لاحتجاز الشوائب والأجسام الكبيرة.</div></div>
-                <div class="step-box"><div class="step-num"><i class="fas fa-filter"></i></div><div><b>الرمل:</b> مسامه الضيقة تحجز الشوائب والرواسب الصغيرة العالقة.</div></div>
-                <div class="step-box"><div class="step-num"><i class="fas fa-magnet"></i></div><div><b>الفحم:</b> يمتص اللون والرائحة والمواد الكيميائية بعملية تُسمى <span class="highlight">Adsorption (الامتزاز)</span>.</div></div>
-            </div>
-            <p style="margin-top: 15px;">🌱 <b>الارتباط بالمنهج:</b> يوضح المشروع الخواص الفيزيائية للمياه والمحاليل ودور التكنولوجيا البسيطة في استدامة الموارد المائية.</p>
+            <div class="card-title"><i class="fas fa-atom"></i> التفسير العلمي لـ Layers of the Earth</div>
+            <table class="layers-table">
+                <thead>
+                    <tr>
+                        <th>الطبقة (Layer)</th>
+                        <th>الحالة الفيزيائية</th>
+                        <th>المكونات الأساسية</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><b>1. القشرة الأرضية (Crust)</b></td>
+                        <td>صلبة (Solid)</td>
+                        <td>صخور السيليكا والألومنيوم والمغنيسيوم (أقل الطبقات سُمكاً وكثافة)</td>
+                    </tr>
+                    <tr>
+                        <td><b>2. الوشاح (Mantle)</b></td>
+                        <td>لدنة شبه منصهرة (Semi-solid)</td>
+                        <td>أكبر الطبقات حجماً، وتحدث فيه تيارات الحمل الحراري التي تحرك الصفائح التكتونية</td>
+                    </tr>
+                    <tr>
+                        <td><b>3. اللب الخارجي (Outer Core)</b></td>
+                        <td>سائلة (Liquid)</td>
+                        <td>حديد ونيكل منصهر، وحركته تولّد المجال المغناطيسي للأرض</td>
+                    </tr>
+                    <tr>
+                        <td><b>4. اللب الداخلي (Inner Core)</b></td>
+                        <td>صلبة (Solid)</td>
+                        <td>حديد ونيكل صلب بسبب الضغط الهائل رغم ارتفاع درجة الحرارة لأكثر من 5000°C</td>
+                    </tr>
+                </tbody>
+            </table>
         </section>
 
+        <!-- أسئلة المناقشة -->
         <section class="card" id="faq">
             <div class="card-title"><i class="fas fa-question-circle"></i> أسئلة المناقشة والتقييم</div>
             <div class="faq-item open">
                 <button class="faq-question" onclick="toggleFaq(this)">
-                    <span>هل المية الناتجة صالحة للشرب مباشرة؟</span>
+                    <span>لماذا اللب الداخلي (Inner Core) صلب رغم أن حرارته أعلى من اللب الخارجي؟</span>
                     <i class="fas fa-chevron-down"></i>
                 </button>
-                <div class="faq-answer">لا، هي أنقى من الشوائب العالقة فقط، لكن يجب غليها أو تعقيمها أولاً للقضاء على البكتيريا والكائنات الدقيقة.</div>
+                <div class="faq-answer">بسبب الضغط الهائل الواقع عليه من جميع طبقات الأرض التي تعلوه، مما يجبر ذرات الحديد والنيكل على التماسك في الحالة الصلبة.</div>
             </div>
             <div class="faq-item">
                 <button class="faq-question" onclick="toggleFaq(this)">
-                    <span>ما هي وظيفة الفحم بالتحديد في الفلتر؟</span>
+                    <span>ما أهمية اللب الخارجي السائل (Outer Core) للحياة على الأرض؟</span>
                     <i class="fas fa-chevron-down"></i>
                 </button>
-                <div class="faq-answer">يحتوي الفحم على مسام دقيقة جداً تمنحه مساحة سطح كبيرة لامتصاص الألوان والروائح غير المرغوبة من الماء.</div>
+                <div class="faq-answer">دوران الحديد والنيكل المنصهر في اللب الخارجي يولد المجال المغناطيسي للأرض، الذي يحمينا من الرياح الشمسية والإشعاعات الضارة.</div>
             </div>
             <div class="faq-item">
                 <button class="faq-question" onclick="toggleFaq(this)">
-                    <span>ما علاقة المشروع بمنهج العلوم المتكاملة؟</span>
+                    <span>ما علاقة طبقة الوشاح (Mantle) بالزلازل والبراكين؟</span>
                     <i class="fas fa-chevron-down"></i>
                 </button>
-                <div class="faq-answer">يشرح الخواص الفيزيائية للماء والمحاليل وطرق فصل المخاليط والحفاظ على جودة المياه واستدامتها.</div>
+                <div class="faq-answer">تحدث في الجزء العلوي من الوشاح تيارات الحمل الحراري التي تؤدي إلى حركة الصفائح التكتونية، مما يسبب الزلازل والبراكين وتكون الجبال.</div>
             </div>
         </section>
 
+        <!-- QR Code -->
         <section class="card qr-section" id="qr">
             <div class="card-title" style="justify-content: center;"><i class="fas fa-qrcode"></i> كود الوصول السريع للبروجكت</div>
             <p>امسح الكود بكاميرا الموبايل لفتح صفحة المشروع مباشرة</p>
@@ -689,92 +717,87 @@
     </div>
 
     <footer>
-        تصميم الطالبة: <span>فاطمة حسام الدين سليمان</span> | الفصل: <span>1 / 4</span> 💧
+        تصميم الطالبة: <span>فاطمة حسام الدين سليمان</span> | الفصل: <span>1 / 4</span> 🌍
     </footer>
 
     <script>
-        const bubblesContainer = document.getElementById('bubbles');
-        for (let i = 0; i < 18; i++) {
-            const b = document.createElement('div');
-            b.className = 'bubble';
-            const size = Math.random() * 60 + 20;
-            b.style.width = `${size}px`;
-            b.style.height = `${size}px`;
-            b.style.left = `${Math.random() * 100}%`;
-            b.style.setProperty('--duration', `${Math.random() * 8 + 6}s`);
-            b.style.animationDelay = `${Math.random() * 5}s`;
-            bubblesContainer.appendChild(b);
+        // جزيئات حرارية متحركة في الخلفية
+        const particlesContainer = document.getElementById('particles');
+        for (let i = 0; i < 20; i++) {
+            const s = document.createElement('div');
+            s.className = 'spark';
+            const size = Math.random() * 14 + 6;
+            s.style.width = `${size}px`;
+            s.style.height = `${size}px`;
+            s.style.left = `${Math.random() * 100}%`;
+            s.style.setProperty('--duration', `${Math.random() * 7 + 5}s`);
+            s.style.animationDelay = `${Math.random() * 5}s`;
+            particlesContainer.appendChild(s);
         }
 
+        // أنيميشن ظهور البطاقات
         const observer = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('visible');
-                }
+                if (entry.isIntersecting) entry.target.classList.add('visible');
             });
         }, { threshold: 0.1 });
-
         document.querySelectorAll('.card').forEach(card => observer.observe(card));
 
-        // إعدادات مراحل المحاكي البطيء والتفاعلي
-        const layers = ['l1', 'l2', 'l3', 'l4'];
-        const stagesData = [
+        // بيانات طبقات الأرض للمحاكي
+        const rings = ['r0', 'r1', 'r2', 'r3'];
+        const layersInfo = [
             {
-                badge: 'المرحلة 1 من 4 — الزلط',
-                text: '💧 تمر المياه المعكرة أولاً عبر الزلط الصغير، فيقوم بحجز الأتربة الخشنة والحصى والشوائب كبيرة الحجم.'
+                badge: 'الطبقة 1 من 4 — القشرة الأرضية (Crust)',
+                text: '🌍 الطبقة الخارجية الرقيقة التي نعيش عليها، وتتكون من قشرة قارية ومحيطية صلبة يتراوح سُمكها بين 5 إلى 70 كم.'
             },
             {
-                badge: 'المرحلة 2 من 4 — الرمل',
-                text: '⏳ تنزل المياه إلى طبقة الرمل النظيف، وبفضل مسامه الضيقة يتم ترشيح الرواسب والرمال الدقيقة العالقة.'
+                badge: 'الطبقة 2 من 4 — الوشاح (Mantle)',
+                text: '🔥 أسمك طبقات الأرض (حوالي 2900 كم)، يتكون من صخور سيليكاتية لدنة تتحرك فيها تيارات الحمل الحراري.'
             },
             {
-                badge: 'المرحلة 3 من 4 — الفحم',
-                text: '✨ تصل المياه للفحم، فتقوم مسامه الدقيقة بامتصاص اللون والرائحة بعملية علمية تُسمى (Adsorption).'
+                badge: 'الطبقة 3 من 4 — اللب الخارجي (Outer Core)',
+                text: '🌋 طبقة سائلة من الحديد والنيكل المنصهر، حركتها المستمرة مسؤولة عن توليد المجال المغناطيسي للأرض.'
             },
             {
-                badge: 'المرحلة 4 من 4 — القطن والقماش (النهاية)',
-                text: '✅ تمر المياه أخيراً عبر القطن والقماش لمنع نزول أي ذرات فحم، وتخرج صافية ونقية في الكوب!'
+                badge: 'الطبقة 4 من 4 — اللب الداخلي (Inner Core)',
+                text: '☀️ مركز الأرض الصلب المكون من الحديد والنيكل، تصل حرارته لأكثر من 5000°C لكنه صلب بسبب الضغط الهائل.'
             }
         ];
 
-        let currentStage = -1;
+        let currentLayer = -1;
         let simTimer = null;
 
-        function renderStage(index) {
-            layers.forEach((id, i) => {
+        function renderLayer(index) {
+            rings.forEach((id, i) => {
                 const el = document.getElementById(id);
-                if (i === index) {
-                    el.classList.add('active-layer');
-                } else {
-                    el.classList.remove('active-layer');
-                }
+                if (i === index) el.classList.add('active-ring');
+                else el.classList.remove('active-ring');
             });
-            document.getElementById('stage-badge').textContent = stagesData[index].badge;
-            document.getElementById('sim-status').textContent = stagesData[index].text;
+            document.getElementById('stage-badge').textContent = layersInfo[index].badge;
+            document.getElementById('sim-status').textContent = layersInfo[index].text;
         }
 
-        function selectStage(index) {
+        function selectLayer(index) {
             clearInterval(simTimer);
-            currentStage = index;
-            renderStage(currentStage);
+            currentLayer = index;
+            renderLayer(currentLayer);
         }
 
-        function nextStage() {
+        function nextLayer() {
             clearInterval(simTimer);
-            currentStage = (currentStage + 1) % layers.length;
-            renderStage(currentStage);
+            currentLayer = (currentLayer + 1) % rings.length;
+            renderLayer(currentLayer);
         }
 
         function runSimulation() {
             clearInterval(simTimer);
-            currentStage = 0;
-            renderStage(currentStage);
+            currentLayer = 0;
+            renderLayer(currentLayer);
 
-            // كل مرحلة تأخذ 3.5 ثواني (3500ms) للقراءة المريحة
             simTimer = setInterval(() => {
-                currentStage++;
-                if (currentStage < layers.length) {
-                    renderStage(currentStage);
+                currentLayer++;
+                if (currentLayer < rings.length) {
+                    renderLayer(currentLayer);
                 } else {
                     clearInterval(simTimer);
                 }
@@ -790,7 +813,7 @@
                 text: window.location.href,
                 width: 180,
                 height: 180,
-                colorDark: "#030a1c",
+                colorDark: "#09050f",
                 colorLight: "#ffffff",
                 correctLevel: QRCode.CorrectLevel.H
             });
@@ -799,7 +822,7 @@
         function shareProject() {
             if (navigator.share) {
                 navigator.share({
-                    title: 'مشروع فلتر تنقية المياه - فاطمة حسام الدين',
+                    title: 'مشروع طبقات الأرض (Layers of the Earth) - فاطمة حسام الدين',
                     url: window.location.href
                 }).catch(() => {});
             } else {
