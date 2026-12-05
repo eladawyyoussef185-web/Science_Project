@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>طبقات الأرض (Layers of the Earth) | مشروع الطالبة فاطمة حسام الدين</title>
+    <title>طبقات الأرض | Layers of the Earth</title>
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
@@ -37,7 +37,6 @@
             position: relative;
         }
 
-        /* خلفية جزيئات حرارية ونجوم متحركة */
         .particles-container {
             position: fixed;
             inset: 0;
@@ -76,6 +75,7 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
+            gap: 15px;
             box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
         }
 
@@ -106,7 +106,28 @@
             color: var(--gold-accent);
         }
 
-        /* الهيدر */
+        /* زرار تغيير اللغة */
+        .lang-btn {
+            background: linear-gradient(135deg, var(--amber-primary), var(--lava-glow));
+            color: #09050f;
+            border: none;
+            padding: 7px 16px;
+            border-radius: 999px;
+            font-weight: 900;
+            font-size: 0.85rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            box-shadow: 0 0 15px rgba(255, 107, 53, 0.4);
+            transition: 0.3s;
+            white-space: nowrap;
+        }
+
+        .lang-btn:hover {
+            transform: scale(1.06);
+        }
+
         header {
             position: relative;
             z-index: 1;
@@ -137,7 +158,7 @@
         }
 
         header h1 {
-            font-size: 2.7rem;
+            font-size: 2.6rem;
             font-weight: 900;
             background: linear-gradient(90deg, #ffffff, var(--gold-accent), var(--lava-glow), #ffffff);
             background-size: 200% auto;
@@ -172,7 +193,6 @@
             box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
         }
 
-        /* الحاوية */
         .wrap {
             position: relative;
             z-index: 1;
@@ -239,10 +259,9 @@
             border-radius: 6px;
         }
 
-        /* الأدوات */
         .tools-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
             gap: 14px;
         }
 
@@ -266,7 +285,6 @@
 
         .tool-emoji { font-size: 1.6rem; }
 
-        /* خطوات التنفيذ */
         .steps-list {
             display: flex;
             flex-direction: column;
@@ -278,7 +296,7 @@
             align-items: center;
             gap: 16px;
             background: rgba(255, 255, 255, 0.03);
-            border-right: 4px solid var(--lava-glow);
+            border-inline-start: 4px solid var(--lava-glow);
             border-radius: 14px;
             padding: 16px 20px;
             transition: 0.3s;
@@ -286,7 +304,6 @@
 
         .step-box:hover {
             background: rgba(255, 107, 53, 0.1);
-            transform: translateX(-6px);
         }
 
         .step-num {
@@ -302,7 +319,7 @@
             font-size: 1.1rem;
         }
 
-        /* محاكي طبقات الأرض التفاعلي */
+        /* محاكي طبقات الأرض */
         .simulator-box {
             background: rgba(10, 5, 15, 0.75);
             border: 1px solid rgba(255, 107, 53, 0.3);
@@ -337,7 +354,6 @@
             border: 2px solid rgba(255, 255, 255, 0.18);
         }
 
-        /* 1. القشرة الأرضية Crust */
         .ring-crust {
             width: 260px;
             height: 260px;
@@ -346,7 +362,6 @@
             z-index: 1;
         }
 
-        /* 2. الوشاح Mantle */
         .ring-mantle {
             width: 210px;
             height: 210px;
@@ -355,7 +370,6 @@
             z-index: 2;
         }
 
-        /* 3. اللب الخارجي Outer Core */
         .ring-outer {
             width: 145px;
             height: 145px;
@@ -364,7 +378,6 @@
             z-index: 3;
         }
 
-        /* 4. اللب الداخلي Inner Core */
         .ring-inner {
             width: 80px;
             height: 80px;
@@ -445,7 +458,6 @@
             line-height: 1.6;
         }
 
-        /* جدول مقارنة الطبقات */
         .layers-table {
             width: 100%;
             border-collapse: collapse;
@@ -465,7 +477,6 @@
             font-weight: 900;
         }
 
-        /* الأسئلة التفاعلية */
         .faq-item {
             background: rgba(255, 255, 255, 0.04);
             border: 1px solid rgba(255, 255, 255, 0.1);
@@ -480,13 +491,14 @@
             border: none;
             color: var(--gold-accent);
             padding: 16px 20px;
-            text-align: right;
+            text-align: start;
             font-size: 1.05rem;
             font-weight: 800;
             cursor: pointer;
             display: flex;
             justify-content: space-between;
             align-items: center;
+            gap: 10px;
         }
 
         .faq-answer {
@@ -496,16 +508,16 @@
             padding: 0 20px;
             color: #e2e8f0;
             font-size: 0.98rem;
+            text-align: start;
         }
 
         .faq-item.open .faq-answer {
-            max-height: 160px;
+            max-height: 180px;
             padding: 0 20px 16px;
         }
 
         .faq-item.open .faq-question i { transform: rotate(180deg); }
 
-        /* QR Code */
         .qr-section {
             text-align: center;
             background: linear-gradient(135deg, rgba(28, 18, 24, 0.9), rgba(234, 88, 12, 0.25));
@@ -553,8 +565,8 @@
             font-weight: 900;
         }
 
-        @media (max-width: 650px) {
-            header h1 { font-size: 2rem; }
+        @media (max-width: 680px) {
+            header h1 { font-size: 1.95rem; }
             .nav-links { display: none; }
         }
     </style>
@@ -564,24 +576,27 @@
     <div class="particles-container" id="particles"></div>
 
     <nav>
-        <div class="nav-brand"><i class="fas fa-globe-africa"></i> مشروع العلوم المتكاملة</div>
+        <div class="nav-brand"><i class="fas fa-globe-africa"></i> <span data-i18n="navBrand">مشروع العلوم المتكاملة</span></div>
         <div class="nav-links">
-            <a href="#idea">الفكرة</a>
-            <a href="#tools">الأدوات</a>
-            <a href="#steps">الخطوات</a>
-            <a href="#simulator">المحاكي</a>
-            <a href="#science">التفسير العلمي</a>
+            <a href="#idea" data-i18n="navIdea">الفكرة</a>
+            <a href="#tools" data-i18n="navTools">الأدوات</a>
+            <a href="#steps" data-i18n="navSteps">الخطوات</a>
+            <a href="#simulator" data-i18n="navSim">المحاكي</a>
+            <a href="#science" data-i18n="navScience">التفسير العلمي</a>
             <a href="#qr">QR</a>
         </div>
+        <button class="lang-btn" onclick="toggleLanguage()" id="langBtn">
+            <i class="fas fa-language"></i> <span id="langLabel">English</span>
+        </button>
     </nav>
 
     <header>
         <div class="glow-icon"><i class="fas fa-globe-americas"></i></div>
-        <h1>طبقات الأرض (Layers of the Earth)</h1>
-        <p>Earth's Internal Structure | علوم متكاملة - الغلاف الصخري والجيولوجيا</p>
+        <h1 data-i18n="heroTitle">طبقات الأرض (Layers of the Earth)</h1>
+        <p data-i18n="heroSub">التركيب الداخلي لكوكب الأرض | علوم متكاملة - الغلاف الصخري</p>
         <div class="student-badge">
             <i class="fas fa-user-graduate"></i>
-            <span>تصميم الطالبة: فاطمة حسام الدين سليمان &nbsp;|&nbsp; الفصل: 1 / 4</span>
+            <span data-i18n="studentBadge">تصميم الطالبة: فاطمة حسام الدين سليمان &nbsp;|&nbsp; الفصل: 1 / 4</span>
         </div>
     </header>
 
@@ -589,91 +604,91 @@
 
         <!-- فكرة المشروع -->
         <section class="card" id="idea">
-            <div class="card-title"><i class="fas fa-lightbulb"></i> فكرة المشروع</div>
-            <p>
+            <div class="card-title"><i class="fas fa-lightbulb"></i> <span data-i18n="ideaTitle">فكرة المشروع</span></div>
+            <p data-i18n="ideaDesc">
                 صممنا نموذجاً مجسماً ثلاثي الأبعاد يوضح التركيب الداخلي لكوكب الأرض وطبقاته الأربع الرئيسية من الخارج إلى الداخل، لفهم كيف تتغير الحالة الفيزيائية ودرجة الحرارة والكثافة مع العمق. يُعرف هذا الموضوع في المنهج باسم <span class="highlight">Layers of the Earth (طبقات الأرض)</span>.
             </p>
         </section>
 
         <!-- الأدوات -->
         <section class="card" id="tools">
-            <div class="card-title"><i class="fas fa-toolbox"></i> الأدوات والخامات المستخدمة</div>
+            <div class="card-title"><i class="fas fa-toolbox"></i> <span data-i18n="toolsTitle">الأدوات والخامات المستخدمة</span></div>
             <div class="tools-grid">
-                <div class="tool-item"><span class="tool-emoji">⚽</span> كرة فوم (فلين) كبيرة</div>
-                <div class="tool-item"><span class="tool-emoji">🔪</span> قاطع (كتر) لتفريغ الربع</div>
-                <div class="tool-item"><span class="tool-emoji">🎨</span> ألوان أكريليك (أزرق، أخضر، أحمر، برتقالي، أصفر)</div>
-                <div class="tool-item"><span class="tool-emoji">🖌️</span> فرش تلوين</div>
-                <div class="tool-item"><span class="tool-emoji">📌</span> دبابيس وبطاقات تعريف</div>
-                <div class="tool-item"><span class="tool-emoji">🪵</span> قاعدة خشبية أو كرتون مقوى</div>
+                <div class="tool-item"><span class="tool-emoji">⚽</span> <span data-i18n="tool1">كرة فوم (فلين) كبيرة</span></div>
+                <div class="tool-item"><span class="tool-emoji">🔪</span> <span data-i18n="tool2">قاطع (كتر) لتفريغ الربع</span></div>
+                <div class="tool-item"><span class="tool-emoji">🎨</span> <span data-i18n="tool3">ألوان أكريليك متعددة</span></div>
+                <div class="tool-item"><span class="tool-emoji">🖌️</span> <span data-i18n="tool4">فرش تلوين</span></div>
+                <div class="tool-item"><span class="tool-emoji">📌</span> <span data-i18n="tool5">دبابيس وبطاقات تعريف</span></div>
+                <div class="tool-item"><span class="tool-emoji">🪵</span> <span data-i18n="tool6">قاعدة خشبية أو كرتون مقوى</span></div>
             </div>
         </section>
 
         <!-- خطوات التنفيذ -->
         <section class="card" id="steps">
-            <div class="card-title"><i class="fas fa-tasks"></i> خطوات تنفيذ النموذج</div>
+            <div class="card-title"><i class="fas fa-tasks"></i> <span data-i18n="stepsTitle">خطوات تنفيذ النموذج</span></div>
             <div class="steps-list">
-                <div class="step-box"><div class="step-num">1</div><div>أحضرنا كرة فوم كبيرة وقصصنا ربعها بدقة لإظهار القطاع الداخلي للأرض.</div></div>
-                <div class="step-box"><div class="step-num">2</div><div>رسمنا دوائر متداخلة على الجزء المقطوع لتحديد حدود الطبقات الأربع.</div></div>
-                <div class="step-box"><div class="step-num">3</div><div>لونا السطح الخارجي بالأزرق والأخضر ليمثل المحيطات والقارات (<span class="highlight">Crust</span>).</div></div>
-                <div class="step-box"><div class="step-num">4</div><div>لونا الطبقة الثانية باللون الأحمر الداكن لتمثيل الوشاح (<span class="highlight">Mantle</span>).</div></div>
-                <div class="step-box"><div class="step-num">5</div><div>لونا الطبقة الثالثة بالبرتقالي (<span class="highlight">Outer Core</span>) والمركز بالأصفر المضيء (<span class="highlight">Inner Core</span>).</div></div>
-                <div class="step-box"><div class="step-num">6</div><div>ثبتنا الكرة على قاعدة ووضعنا بطاقات توضيحية لاسم كل طبقة وخصائصها.</div></div>
+                <div class="step-box"><div class="step-num">1</div><div data-i18n="step1">أحضرنا كرة فوم كبيرة وقصصنا ربعها بدقة لإظهار القطاع الداخلي للأرض.</div></div>
+                <div class="step-box"><div class="step-num">2</div><div data-i18n="step2">رسمنا دوائر متداخلة على الجزء المقطوع لتحديد حدود الطبقات الأربع.</div></div>
+                <div class="step-box"><div class="step-num">3</div><div data-i18n="step3">لونا السطح الخارجي بالأزرق والأخضر ليمثل المحيطات والقارات (Crust).</div></div>
+                <div class="step-box"><div class="step-num">4</div><div data-i18n="step4">لونا الطبقة الثانية باللون الأحمر الداكن لتمثيل الوشاح (Mantle).</div></div>
+                <div class="step-box"><div class="step-num">5</div><div data-i18n="step5">لونا الطبقة الثالثة بالبرتقالي (Outer Core) والمركز بالأصفر المضيء (Inner Core).</div></div>
+                <div class="step-box"><div class="step-num">6</div><div data-i18n="step6">ثبتنا الكرة على قاعدة ووضعنا بطاقات توضيحية لاسم كل طبقة وخصائصها.</div></div>
             </div>
         </section>
 
-        <!-- محاكي طبقات الأرض التفاعلي (بطيء + يدوي) -->
+        <!-- المحاكي التفاعلي -->
         <section class="card" id="simulator">
-            <div class="card-title"><i class="fas fa-layer-group"></i> استكشف طبقات الأرض تفاعلياً</div>
+            <div class="card-title"><i class="fas fa-layer-group"></i> <span data-i18n="simTitle">استكشف طبقات الأرض تفاعلياً</span></div>
             <div class="simulator-box">
-                <p>اضغط على <b>«عرض تلقائي بطيء»</b> (3.5 ثواني لكل طبقة) أو اضغط على أي طبقة في الرسم مباشرة:</p>
+                <p data-i18n="simHint">اضغط على «عرض تلقائي بطيء» (3.5 ثواني لكل طبقة) أو اضغط على أي طبقة في الرسم مباشرة:</p>
                 <div class="earth-visual">
-                    <div class="earth-ring ring-crust" id="r0" onclick="selectLayer(0)">1. Crust (القشرة)</div>
-                    <div class="earth-ring ring-mantle" id="r1" onclick="selectLayer(1)">2. Mantle (الوشاح)</div>
+                    <div class="earth-ring ring-crust" id="r0" onclick="selectLayer(0)" data-i18n="ring0">1. Crust (القشرة)</div>
+                    <div class="earth-ring ring-mantle" id="r1" onclick="selectLayer(1)" data-i18n="ring1">2. Mantle (الوشاح)</div>
                     <div class="earth-ring ring-outer" id="r2" onclick="selectLayer(2)">3. Outer Core</div>
                     <div class="earth-ring ring-inner" id="r3" onclick="selectLayer(3)">4. Inner Core</div>
                 </div>
                 <div class="sim-controls">
-                    <button class="sim-btn" onclick="runSimulation()"><i class="fas fa-play"></i> عرض تلقائي بطيء</button>
-                    <button class="sim-btn secondary" onclick="nextLayer()"><i class="fas fa-step-forward"></i> الطبقة التالية</button>
+                    <button class="sim-btn" onclick="runSimulation()"><i class="fas fa-play"></i> <span data-i18n="btnAuto">عرض تلقائي بطيء</span></button>
+                    <button class="sim-btn secondary" onclick="nextLayer()"><i class="fas fa-step-forward"></i> <span data-i18n="btnNext">الطبقة التالية</span></button>
                 </div>
                 <div class="sim-status-card">
-                    <span class="stage-badge" id="stage-badge">اضغط للاستكشاف</span>
-                    <div class="sim-status" id="sim-status">اختر العرض التلقائي أو اضغط على أي طبقة من الخارج للداخل.</div>
+                    <span class="stage-badge" id="stage-badge" data-i18n="badgeReady">اضغط للاستكشاف</span>
+                    <div class="sim-status" id="sim-status" data-i18n="statusReady">اختر العرض التلقائي أو اضغط على أي طبقة من الخارج للداخل.</div>
                 </div>
             </div>
         </section>
 
         <!-- التفسير العلمي والجدول -->
         <section class="card" id="science">
-            <div class="card-title"><i class="fas fa-atom"></i> التفسير العلمي لـ Layers of the Earth</div>
+            <div class="card-title"><i class="fas fa-atom"></i> <span data-i18n="sciTitle">التفسير العلمي لـ Layers of the Earth</span></div>
             <table class="layers-table">
                 <thead>
                     <tr>
-                        <th>الطبقة (Layer)</th>
-                        <th>الحالة الفيزيائية</th>
-                        <th>المكونات الأساسية</th>
+                        <th data-i18n="thLayer">الطبقة (Layer)</th>
+                        <th data-i18n="thState">الحالة الفيزيائية</th>
+                        <th data-i18n="thComp">المكونات والخصائص</th>
                     </tr>
                 </thead>
                 <tbody>
                     <tr>
-                        <td><b>1. القشرة الأرضية (Crust)</b></td>
-                        <td>صلبة (Solid)</td>
-                        <td>صخور السيليكا والألومنيوم والمغنيسيوم (أقل الطبقات سُمكاً وكثافة)</td>
+                        <td><b data-i18n="td1Name">1. القشرة الأرضية (Crust)</b></td>
+                        <td data-i18n="td1State">صلبة (Solid)</td>
+                        <td data-i18n="td1Comp">صخور السيليكا والألومنيوم والمغنيسيوم (أقل الطبقات سُمكاً وكثافة)</td>
                     </tr>
                     <tr>
-                        <td><b>2. الوشاح (Mantle)</b></td>
-                        <td>لدنة شبه منصهرة (Semi-solid)</td>
-                        <td>أكبر الطبقات حجماً، وتحدث فيه تيارات الحمل الحراري التي تحرك الصفائح التكتونية</td>
+                        <td><b data-i18n="td2Name">2. الوشاح (Mantle)</b></td>
+                        <td data-i18n="td2State">لدنة شبه منصهرة (Semi-solid)</td>
+                        <td data-i18n="td2Comp">أكبر الطبقات حجماً، وتحدث فيه تيارات الحمل الحراري التي تحرك الصفائح التكتونية</td>
                     </tr>
                     <tr>
-                        <td><b>3. اللب الخارجي (Outer Core)</b></td>
-                        <td>سائلة (Liquid)</td>
-                        <td>حديد ونيكل منصهر، وحركته تولّد المجال المغناطيسي للأرض</td>
+                        <td><b data-i18n="td3Name">3. اللب الخارجي (Outer Core)</b></td>
+                        <td data-i18n="td3State">سائلة (Liquid)</td>
+                        <td data-i18n="td3Comp">حديد ونيكل منصهر، وحركته تولّد المجال المغناطيسي للأرض</td>
                     </tr>
                     <tr>
-                        <td><b>4. اللب الداخلي (Inner Core)</b></td>
-                        <td>صلبة (Solid)</td>
-                        <td>حديد ونيكل صلب بسبب الضغط الهائل رغم ارتفاع درجة الحرارة لأكثر من 5000°C</td>
+                        <td><b data-i18n="td4Name">4. اللب الداخلي (Inner Core)</b></td>
+                        <td data-i18n="td4State">صلبة (Solid)</td>
+                        <td data-i18n="td4Comp">حديد ونيكل صلب بسبب الضغط الهائل رغم ارتفاع درجة الحرارة لأكثر من 5000°C</td>
                     </tr>
                 </tbody>
             </table>
@@ -681,46 +696,237 @@
 
         <!-- أسئلة المناقشة -->
         <section class="card" id="faq">
-            <div class="card-title"><i class="fas fa-question-circle"></i> أسئلة المناقشة والتقييم</div>
+            <div class="card-title"><i class="fas fa-question-circle"></i> <span data-i18n="faqTitle">أسئلة المناقشة والتقييم</span></div>
             <div class="faq-item open">
                 <button class="faq-question" onclick="toggleFaq(this)">
-                    <span>لماذا اللب الداخلي (Inner Core) صلب رغم أن حرارته أعلى من اللب الخارجي؟</span>
+                    <span data-i18n="q1">لماذا اللب الداخلي (Inner Core) صلب رغم أن حرارته أعلى من اللب الخارجي؟</span>
                     <i class="fas fa-chevron-down"></i>
                 </button>
-                <div class="faq-answer">بسبب الضغط الهائل الواقع عليه من جميع طبقات الأرض التي تعلوه، مما يجبر ذرات الحديد والنيكل على التماسك في الحالة الصلبة.</div>
+                <div class="faq-answer" data-i18n="a1">بسبب الضغط الهائل الواقع عليه من جميع طبقات الأرض التي تعلوه، مما يجبر ذرات الحديد والنيكل على التماسك في الحالة الصلبة.</div>
             </div>
             <div class="faq-item">
                 <button class="faq-question" onclick="toggleFaq(this)">
-                    <span>ما أهمية اللب الخارجي السائل (Outer Core) للحياة على الأرض؟</span>
+                    <span data-i18n="q2">ما أهمية اللب الخارجي السائل (Outer Core) للحياة على الأرض؟</span>
                     <i class="fas fa-chevron-down"></i>
                 </button>
-                <div class="faq-answer">دوران الحديد والنيكل المنصهر في اللب الخارجي يولد المجال المغناطيسي للأرض، الذي يحمينا من الرياح الشمسية والإشعاعات الضارة.</div>
+                <div class="faq-answer" data-i18n="a2">دوران الحديد والنيكل المنصهر في اللب الخارجي يولد المجال المغناطيسي للأرض، الذي يحمينا من الرياح الشمسية والإشعاعات الضارة.</div>
             </div>
             <div class="faq-item">
                 <button class="faq-question" onclick="toggleFaq(this)">
-                    <span>ما علاقة طبقة الوشاح (Mantle) بالزلازل والبراكين؟</span>
+                    <span data-i18n="q3">ما علاقة طبقة الوشاح (Mantle) بالزلازل والبراكين؟</span>
                     <i class="fas fa-chevron-down"></i>
                 </button>
-                <div class="faq-answer">تحدث في الجزء العلوي من الوشاح تيارات الحمل الحراري التي تؤدي إلى حركة الصفائح التكتونية، مما يسبب الزلازل والبراكين وتكون الجبال.</div>
+                <div class="faq-answer" data-i18n="a3">تحدث في الجزء العلوي من الوشاح تيارات الحمل الحراري التي تؤدي إلى حركة الصفائح التكتونية، مما يسبب الزلازل والبراكين وتكون الجبال.</div>
             </div>
         </section>
 
         <!-- QR Code -->
         <section class="card qr-section" id="qr">
-            <div class="card-title" style="justify-content: center;"><i class="fas fa-qrcode"></i> كود الوصول السريع للبروجكت</div>
-            <p>امسح الكود بكاميرا الموبايل لفتح صفحة المشروع مباشرة</p>
+            <div class="card-title" style="justify-content: center;"><i class="fas fa-qrcode"></i> <span data-i18n="qrTitle">كود الوصول السريع للبروجكت</span></div>
+            <p data-i18n="qrHint">امسح الكود بكاميرا الموبايل لفتح صفحة المشروع مباشرة</p>
             <div class="qr-frame" id="qrcode"></div>
-            <p style="font-weight: 800; color: var(--gold-accent);">مشروع الطالبة: فاطمة حسام الدين سليمان - فصل 1 / 4</p>
-            <button class="share-btn" onclick="shareProject()"><i class="fas fa-share-alt"></i> مشاركة رابط البروجكت</button>
+            <p style="font-weight: 800; color: var(--gold-accent);" data-i18n="qrFooter">مشروع الطالبة: فاطمة حسام الدين سليمان - فصل 1 / 4</p>
+            <button class="share-btn" onclick="shareProject()"><i class="fas fa-share-alt"></i> <span data-i18n="btnShare">مشاركة رابط البروجكت</span></button>
         </section>
 
     </div>
 
-    <footer>
+    <footer data-i18n="footerText">
         تصميم الطالبة: <span>فاطمة حسام الدين سليمان</span> | الفصل: <span>1 / 4</span> 🌍
     </footer>
 
     <script>
+        const translations = {
+            ar: {
+                navBrand: "مشروع العلوم المتكاملة",
+                navIdea: "الفكرة",
+                navTools: "الأدوات",
+                navSteps: "الخطوات",
+                navSim: "المحاكي",
+                navScience: "التفسير العلمي",
+                heroTitle: "طبقات الأرض (Layers of the Earth)",
+                heroSub: "التركيب الداخلي لكوكب الأرض | علوم متكاملة - الغلاف الصخري",
+                studentBadge: "تصميم الطالبة: فاطمة حسام الدين سليمان  |  الفصل: 1 / 4",
+                ideaTitle: "فكرة المشروع",
+                ideaDesc: 'صممنا نموذجاً مجسماً ثلاثي الأبعاد يوضح التركيب الداخلي لكوكب الأرض وطبقاته الأربع الرئيسية من الخارج إلى الداخل، لفهم كيف تتغير الحالة الفيزيائية ودرجة الحرارة والكثافة مع العمق. يُعرف هذا الموضوع في المنهج باسم <span class="highlight">Layers of the Earth (طبقات الأرض)</span>.',
+                toolsTitle: "الأدوات والخامات المستخدمة",
+                tool1: "كرة فوم (فلين) كبيرة",
+                tool2: "قاطع (كتر) لتفريغ الربع",
+                tool3: "ألوان أكريليك متعددة",
+                tool4: "فرش تلوين",
+                tool5: "دبابيس وبطاقات تعريف",
+                tool6: "قاعدة خشبية أو كرتون مقوى",
+                stepsTitle: "خطوات تنفيذ النموذج",
+                step1: "أحضرنا كرة فوم كبيرة وقصصنا ربعها بدقة لإظهار القطاع الداخلي للأرض.",
+                step2: "رسمنا دوائر متداخلة على الجزء المقطوع لتحديد حدود الطبقات الأربع.",
+                step3: "لونا السطح الخارجي بالأزرق والأخضر ليمثل المحيطات والقارات (Crust).",
+                step4: "لونا الطبقة الثانية باللون الأحمر الداكن لتمثيل الوشاح (Mantle).",
+                step5: "لونا الطبقة الثالثة بالبرتقالي (Outer Core) والمركز بالأصفر المضيء (Inner Core).",
+                step6: "ثبتنا الكرة على قاعدة ووضعنا بطاقات توضيحية لاسم كل طبقة وخصائصها.",
+                simTitle: "استكشف طبقات الأرض تفاعلياً",
+                simHint: "اضغط على «عرض تلقائي بطيء» (3.5 ثواني لكل طبقة) أو اضغط على أي طبقة في الرسم مباشرة:",
+                ring0: "1. Crust (القشرة)",
+                ring1: "2. Mantle (الوشاح)",
+                btnAuto: "عرض تلقائي بطيء",
+                btnNext: "الطبقة التالية",
+                badgeReady: "اضغط للاستكشاف",
+                statusReady: "اختر العرض التلقائي أو اضغط على أي طبقة من الخارج للداخل.",
+                sciTitle: "التفسير العلمي لـ Layers of the Earth",
+                thLayer: "الطبقة (Layer)",
+                thState: "الحالة الفيزيائية",
+                thComp: "المكونات والخصائص",
+                td1Name: "1. القشرة الأرضية (Crust)",
+                td1State: "صلبة (Solid)",
+                td1Comp: "صخور السيليكا والألومنيوم والمغنيسيوم (أقل الطبقات سُمكاً وكثافة)",
+                td2Name: "2. الوشاح (Mantle)",
+                td2State: "لدنة شبه منصهرة (Semi-solid)",
+                td2Comp: "أكبر الطبقات حجماً، وتحدث فيه تيارات الحمل الحراري التي تحرك الصفائح التكتونية",
+                td3Name: "3. اللب الخارجي (Outer Core)",
+                td3State: "سائلة (Liquid)",
+                td3Comp: "حديد ونيكل منصهر، وحركته تولّد المجال المغناطيسي للأرض",
+                td4Name: "4. اللب الداخلي (Inner Core)",
+                td4State: "صلبة (Solid)",
+                td4Comp: "حديد ونيكل صلب بسبب الضغط الهائل رغم ارتفاع درجة الحرارة لأكثر من 5000°C",
+                faqTitle: "أسئلة المناقشة والتقييم",
+                q1: "لماذا اللب الداخلي (Inner Core) صلب رغم أن حرارته أعلى من اللب الخارجي؟",
+                a1: "بسبب الضغط الهائل الواقع عليه من جميع طبقات الأرض التي تعلوه، مما يجبر ذرات الحديد والنيكل على التماسك في الحالة الصلبة.",
+                q2: "ما أهمية اللب الخارجي السائل (Outer Core) للحياة على الأرض؟",
+                a2: "دوران الحديد والنيكل المنصهر في اللب الخارجي يولد المجال المغناطيسي للأرض، الذي يحمينا من الرياح الشمسية والإشعاعات الضارة.",
+                q3: "ما علاقة طبقة الوشاح (Mantle) بالزلازل والبراكين؟",
+                a3: "تحدث في الجزء العلوي من الوشاح تيارات الحمل الحراري التي تؤدي إلى حركة الصفائح التكتونية، مما يسبب الزلازل والبراكين وتكون الجبال.",
+                qrTitle: "كود الوصول السريع للبروجكت",
+                qrHint: "امسح الكود بكاميرا الموبايل لفتح صفحة المشروع مباشرة",
+                qrFooter: "مشروع الطالبة: فاطمة حسام الدين سليمان - فصل 1 / 4",
+                btnShare: "مشاركة رابط البروجكت",
+                footerText: 'تصميم الطالبة: <span>فاطمة حسام الدين سليمان</span> | الفصل: <span>1 / 4</span> 🌍',
+                copyAlert: "تم نسخ رابط البروجكت بنجاح!",
+                layers: [
+                    {
+                        badge: "الطبقة 1 من 4 — القشرة الأرضية (Crust)",
+                        text: "🌍 الطبقة الخارجية الرقيقة التي نعيش عليها، وتتكون من قشرة قارية ومحيطية صلبة يتراوح سُمكها بين 5 إلى 70 كم."
+                    },
+                    {
+                        badge: "الطبقة 2 من 4 — الوشاح (Mantle)",
+                        text: "🔥 أسمك طبقات الأرض (حوالي 2900 كم)، يتكون من صخور سيليكاتية لدنة تتحرك فيها تيارات الحمل الحراري."
+                    },
+                    {
+                        badge: "الطبقة 3 من 4 — اللب الخارجي (Outer Core)",
+                        text: "🌋 طبقة سائلة من الحديد والنيكل المنصهر، حركتها المستمرة مسؤولة عن توليد المجال المغناطيسي للأرض."
+                    },
+                    {
+                        badge: "الطبقة 4 من 4 — اللب الداخلي (Inner Core)",
+                        text: "☀️ مركز الأرض الصلب المكون من الحديد والنيكل، تصل حرارته لأكثر من 5000°C لكنه صلب بسبب الضغط الهائل."
+                    }
+                ]
+            },
+            en: {
+                navBrand: "Integrated Sciences Project",
+                navIdea: "Concept",
+                navTools: "Materials",
+                navSteps: "Steps",
+                navSim: "Simulator",
+                navScience: "Science",
+                heroTitle: "Layers of the Earth",
+                heroSub: "Earth's Internal Structure | Integrated Sciences - Lithosphere",
+                studentBadge: "Designed by: Fatma Hossam El-Din Soliman  |  Class: 1 / 4",
+                ideaTitle: "Project Concept",
+                ideaDesc: 'We built a 3D cross-section model illustrating Earth\'s internal structure and its four main layers from the surface to the center, demonstrating how physical state, temperature, and density change with depth. In the curriculum, this topic is studied as <span class="highlight">Layers of the Earth</span>.',
+                toolsTitle: "Materials & Tools Used",
+                tool1: "Large Styrofoam Sphere",
+                tool2: "Craft Cutter (for 1/4 cross-section)",
+                tool3: "Acrylic Paints (Blue, Green, Red, Orange, Yellow)",
+                tool4: "Paintbrushes",
+                tool5: "Pins & Labeling Cards",
+                tool6: "Wooden or Cardboard Base",
+                stepsTitle: "Model Construction Steps",
+                step1: "Took a large foam sphere and carefully cut out one-quarter to reveal Earth's interior.",
+                step2: "Drew concentric circles on the cut section to mark the four distinct layers.",
+                step3: "Painted the outer surface blue and green to represent oceans and continents (Crust).",
+                step4: "Painted the second thick layer dark red to represent the Mantle.",
+                step5: "Painted the third layer orange (Outer Core) and the center bright yellow (Inner Core).",
+                step6: "Mounted the globe on a base and attached descriptive labels for each layer.",
+                simTitle: "Interactive Layers Explorer",
+                simHint: 'Click "Slow Auto-Play" (3.5s per layer) or click directly on any layer in the diagram:',
+                ring0: "1. Crust",
+                ring1: "2. Mantle",
+                btnAuto: "Slow Auto-Play",
+                btnNext: "Next Layer",
+                badgeReady: "Click to Explore",
+                statusReady: "Choose Auto-Play or click any layer from outside to inside.",
+                sciTitle: "Scientific Explanation: Layers of the Earth",
+                thLayer: "Layer",
+                thState: "Physical State",
+                thComp: "Composition & Properties",
+                td1Name: "1. Crust",
+                td1State: "Solid",
+                td1Comp: "Silicate rocks rich in aluminum & magnesium (thinnest and least dense layer)",
+                td2Name: "2. Mantle",
+                td2State: "Semi-solid (Plastic)",
+                td2Comp: "Thickest layer by volume; convection currents here drive tectonic plate movement",
+                td3Name: "3. Outer Core",
+                td3State: "Liquid",
+                td3Comp: "Molten iron and nickel; its flow generates Earth's protective magnetic field",
+                td4Name: "4. Inner Core",
+                td4State: "Solid",
+                td4Comp: "Solid iron & nickel sphere; extreme pressure keeps it solid despite >5000°C heat",
+                faqTitle: "Discussion & Evaluation Q&A",
+                q1: "Why is the Inner Core solid even though it is hotter than the Outer Core?",
+                a1: "Because of the immense pressure exerted by all the overlying layers of the Earth, forcing iron and nickel atoms into a dense solid state.",
+                q2: "Why is the liquid Outer Core vital for life on Earth?",
+                a2: "The swirling motion of liquid iron and nickel generates Earth's geomagnetic field, which shields the planet from harmful solar radiation.",
+                q3: "How is the Mantle linked to earthquakes and volcanoes?",
+                a3: "Convection currents in the upper mantle move Earth's tectonic plates, causing earthquakes, volcanic eruptions, and mountain formation.",
+                qrTitle: "Quick Access Project QR Code",
+                qrHint: "Scan with your phone camera to open the project page directly",
+                qrFooter: "Student Project: Fatma Hossam El-Din Soliman - Class 1 / 4",
+                btnShare: "Share Project Link",
+                footerText: 'Designed by: <span>Fatma Hossam El-Din Soliman</span> | Class: <span>1 / 4</span> 🌍',
+                copyAlert: "Project link copied to clipboard!",
+                layers: [
+                    {
+                        badge: "Layer 1 of 4 — Crust",
+                        text: "🌍 The thin outermost solid shell we live on, consisting of continental and oceanic crust (5 to 70 km thick)."
+                    },
+                    {
+                        badge: "Layer 2 of 4 — Mantle",
+                        text: "🔥 Earth's thickest layer (~2,900 km), composed of hot semi-solid silicate rock with convection currents."
+                    },
+                    {
+                        badge: "Layer 3 of 4 — Outer Core",
+                        text: "🌋 A liquid layer of molten iron and nickel whose circulation generates Earth's magnetic field."
+                    },
+                    {
+                        badge: "Layer 4 of 4 — Inner Core",
+                        text: "☀️ Earth's solid metallic center; temperatures exceed 5,000°C, kept solid by extreme gravitational pressure."
+                    }
+                ]
+            }
+        };
+
+        let currentLang = 'ar';
+        let currentLayer = -1;
+        let simTimer = null;
+
+        function toggleLanguage() {
+            currentLang = currentLang === 'ar' ? 'en' : 'ar';
+            const htmlEl = document.documentElement;
+            htmlEl.lang = currentLang;
+            htmlEl.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+            document.getElementById('langLabel').textContent = currentLang === 'ar' ? 'English' : 'عربي';
+
+            const dict = translations[currentLang];
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (dict[key]) {
+                    el.innerHTML = dict[key];
+                }
+            });
+
+            if (currentLayer >= 0) {
+                renderLayer(currentLayer);
+            }
+        }
+
         // جزيئات حرارية متحركة في الخلفية
         const particlesContainer = document.getElementById('particles');
         for (let i = 0; i < 20; i++) {
@@ -743,29 +949,7 @@
         }, { threshold: 0.1 });
         document.querySelectorAll('.card').forEach(card => observer.observe(card));
 
-        // بيانات طبقات الأرض للمحاكي
         const rings = ['r0', 'r1', 'r2', 'r3'];
-        const layersInfo = [
-            {
-                badge: 'الطبقة 1 من 4 — القشرة الأرضية (Crust)',
-                text: '🌍 الطبقة الخارجية الرقيقة التي نعيش عليها، وتتكون من قشرة قارية ومحيطية صلبة يتراوح سُمكها بين 5 إلى 70 كم.'
-            },
-            {
-                badge: 'الطبقة 2 من 4 — الوشاح (Mantle)',
-                text: '🔥 أسمك طبقات الأرض (حوالي 2900 كم)، يتكون من صخور سيليكاتية لدنة تتحرك فيها تيارات الحمل الحراري.'
-            },
-            {
-                badge: 'الطبقة 3 من 4 — اللب الخارجي (Outer Core)',
-                text: '🌋 طبقة سائلة من الحديد والنيكل المنصهر، حركتها المستمرة مسؤولة عن توليد المجال المغناطيسي للأرض.'
-            },
-            {
-                badge: 'الطبقة 4 من 4 — اللب الداخلي (Inner Core)',
-                text: '☀️ مركز الأرض الصلب المكون من الحديد والنيكل، تصل حرارته لأكثر من 5000°C لكنه صلب بسبب الضغط الهائل.'
-            }
-        ];
-
-        let currentLayer = -1;
-        let simTimer = null;
 
         function renderLayer(index) {
             rings.forEach((id, i) => {
@@ -773,8 +957,9 @@
                 if (i === index) el.classList.add('active-ring');
                 else el.classList.remove('active-ring');
             });
-            document.getElementById('stage-badge').textContent = layersInfo[index].badge;
-            document.getElementById('sim-status').textContent = layersInfo[index].text;
+            const info = translations[currentLang].layers[index];
+            document.getElementById('stage-badge').textContent = info.badge;
+            document.getElementById('sim-status').textContent = info.text;
         }
 
         function selectLayer(index) {
@@ -822,12 +1007,12 @@
         function shareProject() {
             if (navigator.share) {
                 navigator.share({
-                    title: 'مشروع طبقات الأرض (Layers of the Earth) - فاطمة حسام الدين',
+                    title: 'Layers of the Earth - Fatma Hossam El-Din',
                     url: window.location.href
                 }).catch(() => {});
             } else {
                 navigator.clipboard.writeText(window.location.href);
-                alert('تم نسخ رابط البروجكت بنجاح!');
+                alert(translations[currentLang].copyAlert);
             }
         }
     </script>
