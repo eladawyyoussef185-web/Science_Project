@@ -3,20 +3,20 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>طبقات الأرض | Layers of the Earth</title>
+    <title>تكيف الدب القطبي | Polar Bear Adaptation</title>
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 
     <style>
         :root {
-            --bg-dark: #09050f;
-            --bg-gradient: radial-gradient(circle at top right, #2a1215 0%, #0d0814 55%, #050308 100%);
-            --lava-glow: #ff6b35;
-            --amber-primary: #f59e0b;
+            --bg-dark: #04101e;
+            --bg-gradient: radial-gradient(circle at top right, #0c2d48 0%, #051626 55%, #020912 100%);
+            --ice-glow: #38bdf8;
+            --frost-cyan: #7dd3fc;
             --gold-accent: #fbbf24;
-            --glass-bg: rgba(28, 18, 24, 0.78);
-            --glass-border: rgba(255, 107, 53, 0.25);
+            --glass-bg: rgba(10, 32, 54, 0.78);
+            --glass-border: rgba(56, 189, 248, 0.25);
             --text-main: #f8fafc;
             --text-muted: #cbd5e1;
         }
@@ -37,7 +37,8 @@
             position: relative;
         }
 
-        .particles-container {
+        /* تساقط الثلوج في الخلفية */
+        .snow-container {
             position: fixed;
             inset: 0;
             pointer-events: none;
@@ -45,19 +46,21 @@
             overflow: hidden;
         }
 
-        .spark {
+        .snowflake {
             position: absolute;
-            bottom: -50px;
-            background: radial-gradient(circle, #fbbf24 0%, #ff6b35 60%, transparent 100%);
+            top: -20px;
+            background: #ffffff;
             border-radius: 50%;
-            animation: floatSpark var(--duration) infinite ease-in;
+            opacity: 0.75;
+            box-shadow: 0 0 8px rgba(255, 255, 255, 0.8);
+            animation: snowfall var(--duration) linear infinite;
         }
 
-        @keyframes floatSpark {
-            0% { transform: translateY(0) scale(1); opacity: 0; }
-            25% { opacity: 0.8; }
-            80% { opacity: 0.4; }
-            100% { transform: translateY(-110vh) scale(0.4); opacity: 0; }
+        @keyframes snowfall {
+            0% { transform: translateY(-20px) translateX(0); opacity: 0; }
+            15% { opacity: 0.85; }
+            85% { opacity: 0.85; }
+            100% { transform: translateY(110vh) translateX(var(--drift)); opacity: 0; }
         }
 
         /* شريط التنقل */
@@ -67,7 +70,7 @@
             z-index: 100;
             max-width: 960px;
             margin: 15px auto 0;
-            background: rgba(22, 12, 18, 0.88);
+            background: rgba(6, 22, 38, 0.88);
             backdrop-filter: blur(16px);
             border: 1px solid var(--glass-border);
             border-radius: 999px;
@@ -81,7 +84,7 @@
 
         .nav-brand {
             font-weight: 900;
-            color: var(--lava-glow);
+            color: var(--ice-glow);
             display: flex;
             align-items: center;
             gap: 8px;
@@ -103,13 +106,12 @@
         }
 
         .nav-links a:hover {
-            color: var(--gold-accent);
+            color: var(--ice-glow);
         }
 
-        /* زرار تغيير اللغة */
         .lang-btn {
-            background: linear-gradient(135deg, var(--amber-primary), var(--lava-glow));
-            color: #09050f;
+            background: linear-gradient(135deg, var(--ice-glow), #0284c7);
+            color: #04101e;
             border: none;
             padding: 7px 16px;
             border-radius: 999px;
@@ -119,14 +121,12 @@
             display: inline-flex;
             align-items: center;
             gap: 6px;
-            box-shadow: 0 0 15px rgba(255, 107, 53, 0.4);
+            box-shadow: 0 0 15px rgba(56, 189, 248, 0.4);
             transition: 0.3s;
             white-space: nowrap;
         }
 
-        .lang-btn:hover {
-            transform: scale(1.06);
-        }
+        .lang-btn:hover { transform: scale(1.06); }
 
         header {
             position: relative;
@@ -141,26 +141,26 @@
             width: 90px;
             height: 90px;
             margin: 0 auto 20px;
-            background: linear-gradient(135deg, #d97706, #dc2626);
+            background: linear-gradient(135deg, #e0f2fe, var(--ice-glow));
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 2.8rem;
-            color: #fff;
-            box-shadow: 0 0 35px rgba(255, 107, 53, 0.55);
-            animation: pulseEarth 3s infinite alternate;
+            font-size: 2.6rem;
+            color: #04101e;
+            box-shadow: 0 0 35px rgba(56, 189, 248, 0.55);
+            animation: pulseArctic 3s infinite alternate;
         }
 
-        @keyframes pulseEarth {
-            from { box-shadow: 0 0 20px rgba(255, 107, 53, 0.4); transform: translateY(0); }
-            to { box-shadow: 0 0 45px rgba(251, 191, 36, 0.8); transform: translateY(-6px); }
+        @keyframes pulseArctic {
+            from { box-shadow: 0 0 20px rgba(56, 189, 248, 0.4); transform: translateY(0); }
+            to { box-shadow: 0 0 45px rgba(125, 211, 252, 0.85); transform: translateY(-6px); }
         }
 
         header h1 {
             font-size: 2.6rem;
             font-weight: 900;
-            background: linear-gradient(90deg, #ffffff, var(--gold-accent), var(--lava-glow), #ffffff);
+            background: linear-gradient(90deg, #ffffff, var(--frost-cyan), var(--ice-glow), #ffffff);
             background-size: 200% auto;
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
@@ -222,7 +222,7 @@
         }
 
         .card:hover {
-            border-color: rgba(251, 191, 36, 0.55);
+            border-color: rgba(56, 189, 248, 0.55);
         }
 
         .card-title {
@@ -231,15 +231,15 @@
             gap: 12px;
             font-size: 1.55rem;
             font-weight: 900;
-            color: var(--gold-accent);
+            color: var(--ice-glow);
             margin-bottom: 18px;
             border-bottom: 1px solid rgba(255, 255, 255, 0.08);
             padding-bottom: 12px;
         }
 
         .card-title i {
-            background: rgba(255, 107, 53, 0.18);
-            color: var(--lava-glow);
+            background: rgba(56, 189, 248, 0.16);
+            color: var(--frost-cyan);
             padding: 10px;
             border-radius: 12px;
             font-size: 1.2rem;
@@ -252,9 +252,9 @@
         }
 
         .highlight {
-            color: var(--gold-accent);
+            color: var(--frost-cyan);
             font-weight: 800;
-            background: rgba(251, 191, 36, 0.14);
+            background: rgba(56, 189, 248, 0.14);
             padding: 2px 8px;
             border-radius: 6px;
         }
@@ -278,8 +278,8 @@
         }
 
         .tool-item:hover {
-            background: rgba(255, 107, 53, 0.14);
-            border-color: var(--lava-glow);
+            background: rgba(56, 189, 248, 0.14);
+            border-color: var(--ice-glow);
             transform: translateY(-4px);
         }
 
@@ -296,21 +296,21 @@
             align-items: center;
             gap: 16px;
             background: rgba(255, 255, 255, 0.03);
-            border-inline-start: 4px solid var(--lava-glow);
+            border-inline-start: 4px solid var(--ice-glow);
             border-radius: 14px;
             padding: 16px 20px;
             transition: 0.3s;
         }
 
         .step-box:hover {
-            background: rgba(255, 107, 53, 0.1);
+            background: rgba(56, 189, 248, 0.1);
         }
 
         .step-num {
             min-width: 38px;
             height: 38px;
-            background: linear-gradient(135deg, var(--amber-primary), var(--lava-glow));
-            color: #09050f;
+            background: linear-gradient(135deg, #e0f2fe, var(--ice-glow));
+            color: #04101e;
             font-weight: 900;
             border-radius: 50%;
             display: flex;
@@ -319,80 +319,43 @@
             font-size: 1.1rem;
         }
 
-        /* محاكي طبقات الأرض */
+        /* محاكي التكيف التفاعلي */
         .simulator-box {
-            background: rgba(10, 5, 15, 0.75);
-            border: 1px solid rgba(255, 107, 53, 0.3);
+            background: rgba(3, 14, 26, 0.8);
+            border: 1px solid rgba(56, 189, 248, 0.3);
             border-radius: 20px;
             padding: 25px;
             text-align: center;
         }
 
-        .earth-visual {
-            width: 260px;
-            height: 260px;
-            margin: 22px auto;
-            border-radius: 50%;
-            position: relative;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            box-shadow: 0 0 35px rgba(0, 0, 0, 0.7);
+        .adapt-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 12px;
+            margin: 20px 0;
         }
 
-        .earth-ring {
-            position: absolute;
-            border-radius: 50%;
-            display: flex;
-            align-items: flex-start;
-            justify-content: center;
-            padding-top: 6px;
-            font-size: 0.75rem;
+        .adapt-node {
+            background: rgba(255, 255, 255, 0.04);
+            border: 2px solid rgba(56, 189, 248, 0.25);
+            border-radius: 16px;
+            padding: 16px 10px;
             font-weight: 900;
-            transition: all 0.4s ease;
-            border: 2px solid rgba(255, 255, 255, 0.18);
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.35s ease;
         }
 
-        .ring-crust {
-            width: 260px;
-            height: 260px;
-            background: radial-gradient(circle, #1e3a8a 60%, #15803d 85%, #78350f 100%);
+        .adapt-node:hover {
+            border-color: var(--frost-cyan);
+        }
+
+        .adapt-node.active-node {
+            background: rgba(56, 189, 248, 0.22);
+            border-color: var(--gold-accent);
+            transform: translateY(-4px) scale(1.03);
+            box-shadow: 0 0 22px rgba(56, 189, 248, 0.45);
             color: #ffffff;
-            z-index: 1;
-        }
-
-        .ring-mantle {
-            width: 210px;
-            height: 210px;
-            background: linear-gradient(135deg, #b91c1c, #ea580c);
-            color: #fef3c7;
-            z-index: 2;
-        }
-
-        .ring-outer {
-            width: 145px;
-            height: 145px;
-            background: linear-gradient(135deg, #f59e0b, #f97316);
-            color: #1e1b4b;
-            z-index: 3;
-        }
-
-        .ring-inner {
-            width: 80px;
-            height: 80px;
-            background: radial-gradient(circle, #ffffff 10%, #fef08a 60%, #f59e0b 100%);
-            color: #09050f;
-            align-items: center;
-            padding-top: 0;
-            text-align: center;
-            z-index: 4;
-        }
-
-        .earth-ring.active-ring {
-            box-shadow: 0 0 25px #fbbf24, inset 0 0 15px #ffffff;
-            border: 3px solid #ffffff;
-            transform: scale(1.04);
         }
 
         .sim-controls {
@@ -404,15 +367,15 @@
         }
 
         .sim-btn {
-            background: linear-gradient(135deg, var(--amber-primary), var(--lava-glow));
-            color: #09050f;
+            background: linear-gradient(135deg, var(--ice-glow), #0284c7);
+            color: #04101e;
             border: none;
             padding: 12px 24px;
             border-radius: 999px;
             font-weight: 900;
             font-size: 0.98rem;
             cursor: pointer;
-            box-shadow: 0 0 20px rgba(255, 107, 53, 0.35);
+            box-shadow: 0 0 20px rgba(56, 189, 248, 0.35);
             transition: 0.3s;
             display: inline-flex;
             align-items: center;
@@ -421,8 +384,8 @@
 
         .sim-btn.secondary {
             background: rgba(255, 255, 255, 0.1);
-            color: var(--gold-accent);
-            border: 1px solid var(--gold-accent);
+            color: var(--frost-cyan);
+            border: 1px solid var(--frost-cyan);
             box-shadow: none;
         }
 
@@ -430,8 +393,8 @@
 
         .sim-status-card {
             margin-top: 18px;
-            background: rgba(255, 107, 53, 0.1);
-            border: 1px solid rgba(255, 107, 53, 0.35);
+            background: rgba(56, 189, 248, 0.1);
+            border: 1px solid rgba(56, 189, 248, 0.35);
             border-radius: 14px;
             padding: 16px;
             min-height: 85px;
@@ -458,22 +421,22 @@
             line-height: 1.6;
         }
 
-        .layers-table {
+        .adapt-table {
             width: 100%;
             border-collapse: collapse;
             margin-top: 10px;
             font-size: 0.95rem;
         }
 
-        .layers-table th, .layers-table td {
+        .adapt-table th, .adapt-table td {
             padding: 12px 10px;
             border: 1px solid rgba(255, 255, 255, 0.12);
             text-align: center;
         }
 
-        .layers-table th {
-            background: rgba(255, 107, 53, 0.2);
-            color: var(--gold-accent);
+        .adapt-table th {
+            background: rgba(56, 189, 248, 0.2);
+            color: var(--frost-cyan);
             font-weight: 900;
         }
 
@@ -520,7 +483,7 @@
 
         .qr-section {
             text-align: center;
-            background: linear-gradient(135deg, rgba(28, 18, 24, 0.9), rgba(234, 88, 12, 0.25));
+            background: linear-gradient(135deg, rgba(10, 32, 54, 0.9), rgba(2, 132, 199, 0.25));
         }
 
         .qr-frame {
@@ -528,16 +491,16 @@
             background: #ffffff;
             padding: 16px;
             border-radius: 20px;
-            border: 4px solid var(--gold-accent);
-            box-shadow: 0 0 30px rgba(251, 191, 36, 0.35);
+            border: 4px solid var(--ice-glow);
+            box-shadow: 0 0 30px rgba(56, 189, 248, 0.35);
             margin: 15px 0;
         }
 
         .share-btn {
             margin-top: 12px;
             background: rgba(255, 255, 255, 0.1);
-            border: 1px solid var(--gold-accent);
-            color: var(--gold-accent);
+            border: 1px solid var(--ice-glow);
+            color: var(--ice-glow);
             padding: 10px 22px;
             border-radius: 999px;
             font-weight: 800;
@@ -546,8 +509,8 @@
         }
 
         .share-btn:hover {
-            background: var(--gold-accent);
-            color: #09050f;
+            background: var(--ice-glow);
+            color: #04101e;
         }
 
         footer {
@@ -561,7 +524,7 @@
         }
 
         footer span {
-            color: var(--gold-accent);
+            color: var(--frost-cyan);
             font-weight: 900;
         }
 
@@ -573,10 +536,10 @@
 </head>
 <body>
 
-    <div class="particles-container" id="particles"></div>
+    <div class="snow-container" id="snow"></div>
 
     <nav>
-        <div class="nav-brand"><i class="fas fa-globe-africa"></i> <span data-i18n="navBrand">مشروع العلوم المتكاملة</span></div>
+        <div class="nav-brand"><i class="fas fa-snowflake"></i> <span data-i18n="navBrand">مشروع العلوم المتكاملة</span></div>
         <div class="nav-links">
             <a href="#idea" data-i18n="navIdea">الفكرة</a>
             <a href="#tools" data-i18n="navTools">الأدوات</a>
@@ -591,9 +554,9 @@
     </nav>
 
     <header>
-        <div class="glow-icon"><i class="fas fa-globe-americas"></i></div>
-        <h1 data-i18n="heroTitle">طبقات الأرض (Layers of the Earth)</h1>
-        <p data-i18n="heroSub">التركيب الداخلي لكوكب الأرض | علوم متكاملة - الغلاف الصخري</p>
+        <div class="glow-icon"><i class="fas fa-icicles"></i></div>
+        <h1 data-i18n="heroTitle">تكيف الدب القطبي (Polar Bear Adaptation)</h1>
+        <p data-i18n="heroSub">التكيف في الكائنات الحية | علوم متكاملة - البيئة القطبية</p>
         <div class="student-badge">
             <i class="fas fa-user-graduate"></i>
             <span data-i18n="studentBadge">تصميم الطالبة: فاطمة حسام الدين سليمان &nbsp;|&nbsp; الفصل: 1 / 4</span>
@@ -606,7 +569,7 @@
         <section class="card" id="idea">
             <div class="card-title"><i class="fas fa-lightbulb"></i> <span data-i18n="ideaTitle">فكرة المشروع</span></div>
             <p data-i18n="ideaDesc">
-                صممنا نموذجاً مجسماً ثلاثي الأبعاد يوضح التركيب الداخلي لكوكب الأرض وطبقاته الأربع الرئيسية من الخارج إلى الداخل، لفهم كيف تتغير الحالة الفيزيائية ودرجة الحرارة والكثافة مع العمق. يُعرف هذا الموضوع في المنهج باسم <span class="highlight">Layers of the Earth (طبقات الأرض)</span>.
+                يستعرض هذا المشروع كيف يمتلك الدب القطبي خصائص تركيبة وسلوكية متطورة تساعده على البقاء في البيئة القطبية شديدة البرودة والجليد. يُعرف هذا المفهوم علمياً باسم <span class="highlight">Polar Bear Adaptation (تكيف الدب القطبي)</span>.
             </p>
         </section>
 
@@ -614,81 +577,80 @@
         <section class="card" id="tools">
             <div class="card-title"><i class="fas fa-toolbox"></i> <span data-i18n="toolsTitle">الأدوات والخامات المستخدمة</span></div>
             <div class="tools-grid">
-                <div class="tool-item"><span class="tool-emoji">⚽</span> <span data-i18n="tool1">كرة فوم (فلين) كبيرة</span></div>
-                <div class="tool-item"><span class="tool-emoji">🔪</span> <span data-i18n="tool2">قاطع (كتر) لتفريغ الربع</span></div>
-                <div class="tool-item"><span class="tool-emoji">🎨</span> <span data-i18n="tool3">ألوان أكريليك متعددة</span></div>
-                <div class="tool-item"><span class="tool-emoji">🖌️</span> <span data-i18n="tool4">فرش تلوين</span></div>
-                <div class="tool-item"><span class="tool-emoji">📌</span> <span data-i18n="tool5">دبابيس وبطاقات تعريف</span></div>
-                <div class="tool-item"><span class="tool-emoji">🪵</span> <span data-i18n="tool6">قاعدة خشبية أو كرتون مقوى</span></div>
+                <div class="tool-item"><span class="tool-emoji">🐻‍❄️</span> <span data-i18n="tool1">نموذج أو لوحة الدب القطبي</span></div>
+                <div class="tool-item"><span class="tool-emoji">🧊</span> <span data-i18n="tool2">خامات تمثل الجليد والثلج</span></div>
+                <div class="tool-item"><span class="tool-emoji">🧥</span> <span data-i18n="tool3">طبقة عازلة لتمثيل الدهون والفراء</span></div>
+                <div class="tool-item"><span class="tool-emoji">🎨</span> <span data-i18n="tool4">ألوان وأقلام توضيحية</span></div>
+                <div class="tool-item"><span class="tool-emoji">📌</span> <span data-i18n="tool5">بطاقات شرح للتكيفات</span></div>
+                <div class="tool-item"><span class="tool-emoji">🪵</span> <span data-i18n="tool6">قاعدة عرض للمشروع</span></div>
             </div>
         </section>
 
         <!-- خطوات التنفيذ -->
         <section class="card" id="steps">
-            <div class="card-title"><i class="fas fa-tasks"></i> <span data-i18n="stepsTitle">خطوات تنفيذ النموذج</span></div>
+            <div class="card-title"><i class="fas fa-tasks"></i> <span data-i18n="stepsTitle">خطوات تنفيذ المشروع</span></div>
             <div class="steps-list">
-                <div class="step-box"><div class="step-num">1</div><div data-i18n="step1">أحضرنا كرة فوم كبيرة وقصصنا ربعها بدقة لإظهار القطاع الداخلي للأرض.</div></div>
-                <div class="step-box"><div class="step-num">2</div><div data-i18n="step2">رسمنا دوائر متداخلة على الجزء المقطوع لتحديد حدود الطبقات الأربع.</div></div>
-                <div class="step-box"><div class="step-num">3</div><div data-i18n="step3">لونا السطح الخارجي بالأزرق والأخضر ليمثل المحيطات والقارات (Crust).</div></div>
-                <div class="step-box"><div class="step-num">4</div><div data-i18n="step4">لونا الطبقة الثانية باللون الأحمر الداكن لتمثيل الوشاح (Mantle).</div></div>
-                <div class="step-box"><div class="step-num">5</div><div data-i18n="step5">لونا الطبقة الثالثة بالبرتقالي (Outer Core) والمركز بالأصفر المضيء (Inner Core).</div></div>
-                <div class="step-box"><div class="step-num">6</div><div data-i18n="step6">ثبتنا الكرة على قاعدة ووضعنا بطاقات توضيحية لاسم كل طبقة وخصائصها.</div></div>
+                <div class="step-box"><div class="step-num">1</div><div data-i18n="step1">حددنا ظروف البيئة القطبية القاسية: برودة شديدة، جليد، وصعوبة التخفي والبحث عن الغذاء.</div></div>
+                <div class="step-box"><div class="step-num">2</div><div data-i18n="step2">ربطنا بين شكل الفراء الأبيض الكثيف وقدرة الدب على التخفي وسط الثلوج (Camouflage).</div></div>
+                <div class="step-box"><div class="step-num">3</div><div data-i18n="step3">وضحنا دور طبقة الدهون السميكة (Blubber) والجلد الأسود في الحفاظ على حرارة الجسم.</div></div>
+                <div class="step-box"><div class="step-num">4</div><div data-i18n="step4">أبرزنا تكيف الأقدام العريضة والمخالب القوية للمشي على الجليد والسباحة في الماء البارد.</div></div>
+                <div class="step-box"><div class="step-num">5</div><div data-i18n="step5">صممنا العرض التفاعلي والبطاقات العلمية لتوضيح كل تكيف بشكل مبسط ومنظم.</div></div>
             </div>
         </section>
 
-        <!-- المحاكي التفاعلي -->
+        <!-- محاكي التكيف التفاعلي -->
         <section class="card" id="simulator">
-            <div class="card-title"><i class="fas fa-layer-group"></i> <span data-i18n="simTitle">استكشف طبقات الأرض تفاعلياً</span></div>
+            <div class="card-title"><i class="fas fa-microscope"></i> <span data-i18n="simTitle">مستكشف تكيفات الدب القطبي تفاعلياً</span></div>
             <div class="simulator-box">
-                <p data-i18n="simHint">اضغط على «عرض تلقائي بطيء» (3.5 ثواني لكل طبقة) أو اضغط على أي طبقة في الرسم مباشرة:</p>
-                <div class="earth-visual">
-                    <div class="earth-ring ring-crust" id="r0" onclick="selectLayer(0)" data-i18n="ring0">1. Crust (القشرة)</div>
-                    <div class="earth-ring ring-mantle" id="r1" onclick="selectLayer(1)" data-i18n="ring1">2. Mantle (الوشاح)</div>
-                    <div class="earth-ring ring-outer" id="r2" onclick="selectLayer(2)">3. Outer Core</div>
-                    <div class="earth-ring ring-inner" id="r3" onclick="selectLayer(3)">4. Inner Core</div>
+                <p data-i18n="simHint">اضغط على «عرض تلقائي بطيء» (3.5 ثواني لكل نقطة) أو اضغط على أي بطاقة تكيف مباشرة:</p>
+                <div class="adapt-grid">
+                    <div class="adapt-node" id="n0" onclick="selectNode(0)" data-i18n="node0">❄️ الفراء والجلد الأسود</div>
+                    <div class="adapt-node" id="n1" onclick="selectNode(1)" data-i18n="node1">🛡️ طبقة الدهون (Blubber)</div>
+                    <div class="adapt-node" id="n2" onclick="selectNode(2)" data-i18n="node2">🐾 الأقدام والمخالب</div>
+                    <div class="adapt-node" id="n3" onclick="selectNode(3)" data-i18n="node3">🧠 التكيف السلوكي والشم</div>
                 </div>
                 <div class="sim-controls">
                     <button class="sim-btn" onclick="runSimulation()"><i class="fas fa-play"></i> <span data-i18n="btnAuto">عرض تلقائي بطيء</span></button>
-                    <button class="sim-btn secondary" onclick="nextLayer()"><i class="fas fa-step-forward"></i> <span data-i18n="btnNext">الطبقة التالية</span></button>
+                    <button class="sim-btn secondary" onclick="nextNode()"><i class="fas fa-step-forward"></i> <span data-i18n="btnNext">التكيف التالي</span></button>
                 </div>
                 <div class="sim-status-card">
                     <span class="stage-badge" id="stage-badge" data-i18n="badgeReady">اضغط للاستكشاف</span>
-                    <div class="sim-status" id="sim-status" data-i18n="statusReady">اختر العرض التلقائي أو اضغط على أي طبقة من الخارج للداخل.</div>
+                    <div class="sim-status" id="sim-status" data-i18n="statusReady">اختر العرض التلقائي أو اضغط على أي تكيف لقراءة شرحه.</div>
                 </div>
             </div>
         </section>
 
         <!-- التفسير العلمي والجدول -->
         <section class="card" id="science">
-            <div class="card-title"><i class="fas fa-atom"></i> <span data-i18n="sciTitle">التفسير العلمي لـ Layers of the Earth</span></div>
-            <table class="layers-table">
+            <div class="card-title"><i class="fas fa-atom"></i> <span data-i18n="sciTitle">التفسير العلمي لـ Polar Bear Adaptation</span></div>
+            <table class="adapt-table">
                 <thead>
                     <tr>
-                        <th data-i18n="thLayer">الطبقة (Layer)</th>
-                        <th data-i18n="thState">الحالة الفيزيائية</th>
-                        <th data-i18n="thComp">المكونات والخصائص</th>
+                        <th data-i18n="thFeature">الخاصية / التكيف</th>
+                        <th data-i18n="thType">النوع</th>
+                        <th data-i18n="thRole">الوظيفة العلمية للبقاء</th>
                     </tr>
                 </thead>
                 <tbody>
                     <tr>
-                        <td><b data-i18n="td1Name">1. القشرة الأرضية (Crust)</b></td>
-                        <td data-i18n="td1State">صلبة (Solid)</td>
-                        <td data-i18n="td1Comp">صخور السيليكا والألومنيوم والمغنيسيوم (أقل الطبقات سُمكاً وكثافة)</td>
+                        <td><b data-i18n="td1Name">الفراء الأبيض الكثيف + الجلد الأسود</b></td>
+                        <td data-i18n="td1Type">تركيبي (Structural)</td>
+                        <td data-i18n="td1Role">الفراء يساعد على التخفي بين الثلوج، والجلد الأسود يمتص حرارة الشمس للحفاظ على دفء الجسم</td>
                     </tr>
                     <tr>
-                        <td><b data-i18n="td2Name">2. الوشاح (Mantle)</b></td>
-                        <td data-i18n="td2State">لدنة شبه منصهرة (Semi-solid)</td>
-                        <td data-i18n="td2Comp">أكبر الطبقات حجماً، وتحدث فيه تيارات الحمل الحراري التي تحرك الصفائح التكتونية</td>
+                        <td><b data-i18n="td2Name">طبقة الدهون السميكة (Blubber)</b></td>
+                        <td data-i18n="td2Type">تركيبي (Structural)</td>
+                        <td data-i18n="td2Role">عازل حراري قوي يمنع فقدان الحرارة ويخزن الطاقة في فترات ندرة الغذاء</td>
                     </tr>
                     <tr>
-                        <td><b data-i18n="td3Name">3. اللب الخارجي (Outer Core)</b></td>
-                        <td data-i18n="td3State">سائلة (Liquid)</td>
-                        <td data-i18n="td3Comp">حديد ونيكل منصهر، وحركته تولّد المجال المغناطيسي للأرض</td>
+                        <td><b data-i18n="td3Name">أقدام عريضة ومخالب قوية</b></td>
+                        <td data-i18n="td3Type">تركيبي (Structural)</td>
+                        <td data-i18n="td3Role">تمنع الانغماس في الثلج وتزيد الثبات على الجليد وتساعد في السباحة</td>
                     </tr>
                     <tr>
-                        <td><b data-i18n="td4Name">4. اللب الداخلي (Inner Core)</b></td>
-                        <td data-i18n="td4State">صلبة (Solid)</td>
-                        <td data-i18n="td4Comp">حديد ونيكل صلب بسبب الضغط الهائل رغم ارتفاع درجة الحرارة لأكثر من 5000°C</td>
+                        <td><b data-i18n="td4Name">حاسة شم قوية وسلوك الصيد</b></td>
+                        <td data-i18n="td4Type">تركيبي وسلوكي</td>
+                        <td data-i18n="td4Role">اكتشاف الفرائس من مسافات بعيدة والانتظار بهدوء قرب فتحات التنفس في الجليد</td>
                     </tr>
                 </tbody>
             </table>
@@ -699,24 +661,24 @@
             <div class="card-title"><i class="fas fa-question-circle"></i> <span data-i18n="faqTitle">أسئلة المناقشة والتقييم</span></div>
             <div class="faq-item open">
                 <button class="faq-question" onclick="toggleFaq(this)">
-                    <span data-i18n="q1">لماذا اللب الداخلي (Inner Core) صلب رغم أن حرارته أعلى من اللب الخارجي؟</span>
+                    <span data-i18n="q1">لماذا يكون جلد الدب القطبي أسود اللون تحت فرائه الأبيض؟</span>
                     <i class="fas fa-chevron-down"></i>
                 </button>
-                <div class="faq-answer" data-i18n="a1">بسبب الضغط الهائل الواقع عليه من جميع طبقات الأرض التي تعلوه، مما يجبر ذرات الحديد والنيكل على التماسك في الحالة الصلبة.</div>
+                <div class="faq-answer" data-i18n="a1">لأن اللون الأسود يمتص الأشعة والحرارة بكفاءة عالية، مما يساعد الدب على الاحتفاظ بالدفء في البيئة القطبية الباردة، بينما يمنحه الفراء الأبيض تمويهاً وسط الثلج.</div>
             </div>
             <div class="faq-item">
                 <button class="faq-question" onclick="toggleFaq(this)">
-                    <span data-i18n="q2">ما أهمية اللب الخارجي السائل (Outer Core) للحياة على الأرض؟</span>
+                    <span data-i18n="q2">ما أهمية طبقة الدهون (Blubber) للدب القطبي؟</span>
                     <i class="fas fa-chevron-down"></i>
                 </button>
-                <div class="faq-answer" data-i18n="a2">دوران الحديد والنيكل المنصهر في اللب الخارجي يولد المجال المغناطيسي للأرض، الذي يحمينا من الرياح الشمسية والإشعاعات الضارة.</div>
+                <div class="faq-answer" data-i18n="a2">تعمل كعازل حراري يحمي أعضائه الداخلية من التجمد في المياه والرياح القطبية، كما تمثل مخزوناً للطاقة.</div>
             </div>
             <div class="faq-item">
                 <button class="faq-question" onclick="toggleFaq(this)">
-                    <span data-i18n="q3">ما علاقة طبقة الوشاح (Mantle) بالزلازل والبراكين؟</span>
+                    <span data-i18n="q3">كيف تساعد الأقدام العريضة الدب القطبي على الحركة فوق الجليد؟</span>
                     <i class="fas fa-chevron-down"></i>
                 </button>
-                <div class="faq-answer" data-i18n="a3">تحدث في الجزء العلوي من الوشاح تيارات الحمل الحراري التي تؤدي إلى حركة الصفائح التكتونية، مما يسبب الزلازل والبراكين وتكون الجبال.</div>
+                <div class="faq-answer" data-i18n="a3">توزع وزن الدب على مساحة أكبر فتقلل من انغماسه في الثلج، وتمنحه ثباتاً أفضل عند المشي والجري والسباحة.</div>
             </div>
         </section>
 
@@ -732,7 +694,7 @@
     </div>
 
     <footer data-i18n="footerText">
-        تصميم الطالبة: <span>فاطمة حسام الدين سليمان</span> | الفصل: <span>1 / 4</span> 🌍
+        تصميم الطالبة: <span>فاطمة حسام الدين سليمان</span> | الفصل: <span>1 / 4</span> 🐻‍❄️
     </footer>
 
     <script>
@@ -744,78 +706,79 @@
                 navSteps: "الخطوات",
                 navSim: "المحاكي",
                 navScience: "التفسير العلمي",
-                heroTitle: "طبقات الأرض (Layers of the Earth)",
-                heroSub: "التركيب الداخلي لكوكب الأرض | علوم متكاملة - الغلاف الصخري",
+                heroTitle: "تكيف الدب القطبي (Polar Bear Adaptation)",
+                heroSub: "التكيف في الكائنات الحية | علوم متكاملة - البيئة القطبية",
                 studentBadge: "تصميم الطالبة: فاطمة حسام الدين سليمان  |  الفصل: 1 / 4",
                 ideaTitle: "فكرة المشروع",
-                ideaDesc: 'صممنا نموذجاً مجسماً ثلاثي الأبعاد يوضح التركيب الداخلي لكوكب الأرض وطبقاته الأربع الرئيسية من الخارج إلى الداخل، لفهم كيف تتغير الحالة الفيزيائية ودرجة الحرارة والكثافة مع العمق. يُعرف هذا الموضوع في المنهج باسم <span class="highlight">Layers of the Earth (طبقات الأرض)</span>.',
+                ideaDesc: 'يستعرض هذا المشروع كيف يمتلك الدب القطبي خصائص تركيبية وسلوكية متطورة تساعده على البقاء في البيئة القطبية شديدة البرودة والجليد. يُعرف هذا المفهوم علمياً باسم <span class="highlight">Polar Bear Adaptation (تكيف الدب القطبي)</span>.',
                 toolsTitle: "الأدوات والخامات المستخدمة",
-                tool1: "كرة فوم (فلين) كبيرة",
-                tool2: "قاطع (كتر) لتفريغ الربع",
-                tool3: "ألوان أكريليك متعددة",
-                tool4: "فرش تلوين",
-                tool5: "دبابيس وبطاقات تعريف",
-                tool6: "قاعدة خشبية أو كرتون مقوى",
-                stepsTitle: "خطوات تنفيذ النموذج",
-                step1: "أحضرنا كرة فوم كبيرة وقصصنا ربعها بدقة لإظهار القطاع الداخلي للأرض.",
-                step2: "رسمنا دوائر متداخلة على الجزء المقطوع لتحديد حدود الطبقات الأربع.",
-                step3: "لونا السطح الخارجي بالأزرق والأخضر ليمثل المحيطات والقارات (Crust).",
-                step4: "لونا الطبقة الثانية باللون الأحمر الداكن لتمثيل الوشاح (Mantle).",
-                step5: "لونا الطبقة الثالثة بالبرتقالي (Outer Core) والمركز بالأصفر المضيء (Inner Core).",
-                step6: "ثبتنا الكرة على قاعدة ووضعنا بطاقات توضيحية لاسم كل طبقة وخصائصها.",
-                simTitle: "استكشف طبقات الأرض تفاعلياً",
-                simHint: "اضغط على «عرض تلقائي بطيء» (3.5 ثواني لكل طبقة) أو اضغط على أي طبقة في الرسم مباشرة:",
-                ring0: "1. Crust (القشرة)",
-                ring1: "2. Mantle (الوشاح)",
+                tool1: "نموذج أو لوحة الدب القطبي",
+                tool2: "خامات تمثل الجليد والثلج",
+                tool3: "طبقة عازلة لتمثيل الدهون والفراء",
+                tool4: "ألوان وأقلام توضيحية",
+                tool5: "بطاقات شرح للتكيفات",
+                tool6: "قاعدة عرض للمشروع",
+                stepsTitle: "خطوات تنفيذ المشروع",
+                step1: "حددنا ظروف البيئة القطبية القاسية: برودة شديدة، جليد، وصعوبة التخفي والبحث عن الغذاء.",
+                step2: "ربطنا بين شكل الفراء الأبيض الكثيف وقدرة الدب على التخفي وسط الثلوج (Camouflage).",
+                step3: "وضحنا دور طبقة الدهون السميكة (Blubber) والجلد الأسود في الحفاظ على حرارة الجسم.",
+                step4: "أبرزنا تكيف الأقدام العريضة والمخالب القوية للمشي على الجليد والسباحة في الماء البارد.",
+                step5: "صممنا العرض التفاعلي والبطاقات العلمية لتوضيح كل تكيف بشكل مبسط ومنظم.",
+                simTitle: "مستكشف تكيفات الدب القطبي تفاعلياً",
+                simHint: "اضغط على «عرض تلقائي بطيء» (3.5 ثواني لكل نقطة) أو اضغط على أي بطاقة تكيف مباشرة:",
+                node0: "❄️ الفراء والجلد الأسود",
+                node1: "🛡️ طبقة الدهون (Blubber)",
+                node2: "🐾 الأقدام والمخالب",
+                node3: "🧠 التكيف السلوكي والشم",
                 btnAuto: "عرض تلقائي بطيء",
-                btnNext: "الطبقة التالية",
+                btnNext: "التكيف التالي",
                 badgeReady: "اضغط للاستكشاف",
-                statusReady: "اختر العرض التلقائي أو اضغط على أي طبقة من الخارج للداخل.",
-                sciTitle: "التفسير العلمي لـ Layers of the Earth",
-                thLayer: "الطبقة (Layer)",
-                thState: "الحالة الفيزيائية",
-                thComp: "المكونات والخصائص",
-                td1Name: "1. القشرة الأرضية (Crust)",
-                td1State: "صلبة (Solid)",
-                td1Comp: "صخور السيليكا والألومنيوم والمغنيسيوم (أقل الطبقات سُمكاً وكثافة)",
-                td2Name: "2. الوشاح (Mantle)",
-                td2State: "لدنة شبه منصهرة (Semi-solid)",
-                td2Comp: "أكبر الطبقات حجماً، وتحدث فيه تيارات الحمل الحراري التي تحرك الصفائح التكتونية",
-                td3Name: "3. اللب الخارجي (Outer Core)",
-                td3State: "سائلة (Liquid)",
-                td3Comp: "حديد ونيكل منصهر، وحركته تولّد المجال المغناطيسي للأرض",
-                td4Name: "4. اللب الداخلي (Inner Core)",
-                td4State: "صلبة (Solid)",
-                td4Comp: "حديد ونيكل صلب بسبب الضغط الهائل رغم ارتفاع درجة الحرارة لأكثر من 5000°C",
+                statusReady: "اختر العرض التلقائي أو اضغط على أي تكيف لقراءة شرحه.",
+                sciTitle: "التفسير العلمي لـ Polar Bear Adaptation",
+                thFeature: "الخاصية / التكيف",
+                thType: "النوع",
+                thRole: "الوظيفة العلمية للبقاء",
+                td1Name: "الفراء الأبيض الكثيف + الجلد الأسود",
+                td1Type: "تركيبي (Structural)",
+                td1Role: "الفراء يساعد على التخفي بين الثلوج، والجلد الأسود يمتص حرارة الشمس للحفاظ على دفء الجسم",
+                td2Name: "طبقة الدهون السميكة (Blubber)",
+                td2Type: "تركيبي (Structural)",
+                td2Role: "عازل حراري قوي يمنع فقدان الحرارة ويخزن الطاقة في فترات ندرة الغذاء",
+                td3Name: "أقدام عريضة ومخالب قوية",
+                td3Type: "تركيبي (Structural)",
+                td3Role: "تمنع الانغماس في الثلج وتزيد الثبات على الجليد وتساعد في السباحة",
+                td4Name: "حاسة شم قوية وسلوك الصيد",
+                td4Type: "تركيبي وسلوكي",
+                td4Role: "اكتشاف الفرائس من مسافات بعيدة والانتظار بهدوء قرب فتحات التنفس في الجليد",
                 faqTitle: "أسئلة المناقشة والتقييم",
-                q1: "لماذا اللب الداخلي (Inner Core) صلب رغم أن حرارته أعلى من اللب الخارجي؟",
-                a1: "بسبب الضغط الهائل الواقع عليه من جميع طبقات الأرض التي تعلوه، مما يجبر ذرات الحديد والنيكل على التماسك في الحالة الصلبة.",
-                q2: "ما أهمية اللب الخارجي السائل (Outer Core) للحياة على الأرض؟",
-                a2: "دوران الحديد والنيكل المنصهر في اللب الخارجي يولد المجال المغناطيسي للأرض، الذي يحمينا من الرياح الشمسية والإشعاعات الضارة.",
-                q3: "ما علاقة طبقة الوشاح (Mantle) بالزلازل والبراكين؟",
-                a3: "تحدث في الجزء العلوي من الوشاح تيارات الحمل الحراري التي تؤدي إلى حركة الصفائح التكتونية، مما يسبب الزلازل والبراكين وتكون الجبال.",
+                q1: "لماذا يكون جلد الدب القطبي أسود اللون تحت فرائه الأبيض؟",
+                a1: "لأن اللون الأسود يمتص الأشعة والحرارة بكفاءة عالية، مما يساعد الدب على الاحتفاظ بالدفء في البيئة القطبية الباردة، بينما يمنحه الفراء الأبيض تمويهاً وسط الثلج.",
+                q2: "ما أهمية طبقة الدهون (Blubber) للدب القطبي؟",
+                a2: "تعمل كعازل حراري يحمي أعضائه الداخلية من التجمد في المياه والرياح القطبية، كما تمثل مخزوناً للطاقة.",
+                q3: "كيف تساعد الأقدام العريضة الدب القطبي على الحركة فوق الجليد؟",
+                a3: "توزع وزن الدب على مساحة أكبر فتقلل من انغماسه في الثلج، وتمنحه ثباتاً أفضل عند المشي والجري والسباحة.",
                 qrTitle: "كود الوصول السريع للبروجكت",
                 qrHint: "امسح الكود بكاميرا الموبايل لفتح صفحة المشروع مباشرة",
                 qrFooter: "مشروع الطالبة: فاطمة حسام الدين سليمان - فصل 1 / 4",
                 btnShare: "مشاركة رابط البروجكت",
-                footerText: 'تصميم الطالبة: <span>فاطمة حسام الدين سليمان</span> | الفصل: <span>1 / 4</span> 🌍',
+                footerText: 'تصميم الطالبة: <span>فاطمة حسام الدين سليمان</span> | الفصل: <span>1 / 4</span> 🐻‍❄️',
                 copyAlert: "تم نسخ رابط البروجكت بنجاح!",
-                layers: [
+                nodes: [
                     {
-                        badge: "الطبقة 1 من 4 — القشرة الأرضية (Crust)",
-                        text: "🌍 الطبقة الخارجية الرقيقة التي نعيش عليها، وتتكون من قشرة قارية ومحيطية صلبة يتراوح سُمكها بين 5 إلى 70 كم."
+                        badge: "التكيف 1 من 4 — الفراء والجلد الأسود",
+                        text: "❄️ الفراء الأبيض الكثيف يساعده على التخفي وسط الثلوج لصيد الفرائس، والجلد الأسود تحته يمتص الحرارة ليحافظ على دفئه."
                     },
                     {
-                        badge: "الطبقة 2 من 4 — الوشاح (Mantle)",
-                        text: "🔥 أسمك طبقات الأرض (حوالي 2900 كم)، يتكون من صخور سيليكاتية لدنة تتحرك فيها تيارات الحمل الحراري."
+                        badge: "التكيف 2 من 4 — طبقة الدهون (Blubber)",
+                        text: "🛡️ طبقة دهنية سميكة تحت الجلد تعمل كعازل حراري يمنع تسرب حرارة الجسم في المياه المتجمدة وتمد الجسم بالطاقة."
                     },
                     {
-                        badge: "الطبقة 3 من 4 — اللب الخارجي (Outer Core)",
-                        text: "🌋 طبقة سائلة من الحديد والنيكل المنصهر، حركتها المستمرة مسؤولة عن توليد المجال المغناطيسي للأرض."
+                        badge: "التكيف 3 من 4 — الأقدام والمخالب",
+                        text: "🐾 أقدام واسعة ومخالب قوية تمنع الانزلاق والغوص في الثلج العميق، وتعمل كمجاديف قوية أثناء السباحة."
                     },
                     {
-                        badge: "الطبقة 4 من 4 — اللب الداخلي (Inner Core)",
-                        text: "☀️ مركز الأرض الصلب المكون من الحديد والنيكل، تصل حرارته لأكثر من 5000°C لكنه صلب بسبب الضغط الهائل."
+                        badge: "التكيف 4 من 4 — حاسة الشم والسلوك",
+                        text: "🧠 حاسة شم فائقة لتتبع الفرائس تحت الجليد من مسافات بعيدة، مع سلوك صبر وترقب ذكي."
                     }
                 ]
             },
@@ -826,85 +789,86 @@
                 navSteps: "Steps",
                 navSim: "Simulator",
                 navScience: "Science",
-                heroTitle: "Layers of the Earth",
-                heroSub: "Earth's Internal Structure | Integrated Sciences - Lithosphere",
+                heroTitle: "Polar Bear Adaptation",
+                heroSub: "Adaptation in Living Organisms | Integrated Sciences - Arctic Habitat",
                 studentBadge: "Designed by: Fatma Hossam El-Din Soliman  |  Class: 1 / 4",
                 ideaTitle: "Project Concept",
-                ideaDesc: 'We built a 3D cross-section model illustrating Earth\'s internal structure and its four main layers from the surface to the center, demonstrating how physical state, temperature, and density change with depth. In the curriculum, this topic is studied as <span class="highlight">Layers of the Earth</span>.',
+                ideaDesc: 'This project highlights how the polar bear possesses specialized structural and behavioral traits to survive extreme Arctic cold and snow. In science, this topic is studied as <span class="highlight">Polar Bear Adaptation</span>.',
                 toolsTitle: "Materials & Tools Used",
-                tool1: "Large Styrofoam Sphere",
-                tool2: "Craft Cutter (for 1/4 cross-section)",
-                tool3: "Acrylic Paints (Blue, Green, Red, Orange, Yellow)",
-                tool4: "Paintbrushes",
-                tool5: "Pins & Labeling Cards",
-                tool6: "Wooden or Cardboard Base",
-                stepsTitle: "Model Construction Steps",
-                step1: "Took a large foam sphere and carefully cut out one-quarter to reveal Earth's interior.",
-                step2: "Drew concentric circles on the cut section to mark the four distinct layers.",
-                step3: "Painted the outer surface blue and green to represent oceans and continents (Crust).",
-                step4: "Painted the second thick layer dark red to represent the Mantle.",
-                step5: "Painted the third layer orange (Outer Core) and the center bright yellow (Inner Core).",
-                step6: "Mounted the globe on a base and attached descriptive labels for each layer.",
-                simTitle: "Interactive Layers Explorer",
-                simHint: 'Click "Slow Auto-Play" (3.5s per layer) or click directly on any layer in the diagram:',
-                ring0: "1. Crust",
-                ring1: "2. Mantle",
+                tool1: "Polar Bear Model / Display Board",
+                tool2: "Snow & Ice Simulation Materials",
+                tool3: "Insulating Layer (Fur & Blubber)",
+                tool4: "Markers & Paints",
+                tool5: "Adaptation Explanation Cards",
+                tool6: "Presentation Base",
+                stepsTitle: "Project Execution Steps",
+                step1: "Identified harsh Arctic conditions: sub-zero temperatures, ice sheets, and hunting challenges.",
+                step2: "Connected dense white fur to camouflage and stealth in snowy surroundings.",
+                step3: "Explained how thick blubber and black skin preserve body heat.",
+                step4: "Highlighted wide paws and strong claws for traction on ice and swimming.",
+                step5: "Organized interactive cards and scientific comparisons for clear presentation.",
+                simTitle: "Interactive Polar Bear Adaptation Explorer",
+                simHint: 'Click "Slow Auto-Play" (3.5s per adaptation) or click any card directly:',
+                node0: "❄️ White Fur & Black Skin",
+                node1: "🛡️ Fat Layer (Blubber)",
+                node2: "🐾 Wide Paws & Claws",
+                node3: "🧠 Smell & Hunting Behavior",
                 btnAuto: "Slow Auto-Play",
-                btnNext: "Next Layer",
+                btnNext: "Next Adaptation",
                 badgeReady: "Click to Explore",
-                statusReady: "Choose Auto-Play or click any layer from outside to inside.",
-                sciTitle: "Scientific Explanation: Layers of the Earth",
-                thLayer: "Layer",
-                thState: "Physical State",
-                thComp: "Composition & Properties",
-                td1Name: "1. Crust",
-                td1State: "Solid",
-                td1Comp: "Silicate rocks rich in aluminum & magnesium (thinnest and least dense layer)",
-                td2Name: "2. Mantle",
-                td2State: "Semi-solid (Plastic)",
-                td2Comp: "Thickest layer by volume; convection currents here drive tectonic plate movement",
-                td3Name: "3. Outer Core",
-                td3State: "Liquid",
-                td3Comp: "Molten iron and nickel; its flow generates Earth's protective magnetic field",
-                td4Name: "4. Inner Core",
-                td4State: "Solid",
-                td4Comp: "Solid iron & nickel sphere; extreme pressure keeps it solid despite >5000°C heat",
+                statusReady: "Choose Auto-Play or click any adaptation card to read details.",
+                sciTitle: "Scientific Explanation: Polar Bear Adaptation",
+                thFeature: "Adaptation Trait",
+                thType: "Type",
+                thRole: "Survival Function",
+                td1Name: "Dense White Fur + Black Skin",
+                td1Type: "Structural",
+                td1Role: "White fur provides camouflage in snow; black skin absorbs heat to keep warm",
+                td2Name: "Thick Blubber Layer",
+                td2Type: "Structural",
+                td2Role: "Insulates body heat in freezing conditions and stores energy reserves",
+                td3Name: "Wide Paws & Strong Claws",
+                td3Type: "Structural",
+                td3Role: "Distributes weight on snow, prevents slipping on ice, and aids swimming",
+                td4Name: "Keen Sense of Smell & Behavior",
+                td4Type: "Structural & Behavioral",
+                td4Role: "Detects prey from afar and uses patient ambush strategies near ice holes",
                 faqTitle: "Discussion & Evaluation Q&A",
-                q1: "Why is the Inner Core solid even though it is hotter than the Outer Core?",
-                a1: "Because of the immense pressure exerted by all the overlying layers of the Earth, forcing iron and nickel atoms into a dense solid state.",
-                q2: "Why is the liquid Outer Core vital for life on Earth?",
-                a2: "The swirling motion of liquid iron and nickel generates Earth's geomagnetic field, which shields the planet from harmful solar radiation.",
-                q3: "How is the Mantle linked to earthquakes and volcanoes?",
-                a3: "Convection currents in the upper mantle move Earth's tectonic plates, causing earthquakes, volcanic eruptions, and mountain formation.",
+                q1: "Why is a polar bear's skin black beneath its white fur?",
+                a1: "Black skin absorbs heat effectively to keep the bear warm in freezing climates, while the white fur blends into the snow for camouflage.",
+                q2: "How does blubber help the polar bear survive?",
+                a2: "Blubber acts as thermal insulation against icy water and cold winds while storing energy.",
+                q3: "How do wide paws help a polar bear move on snow and ice?",
+                a3: "They spread body weight over a larger surface area, preventing sinking into deep snow and improving grip and swimming.",
                 qrTitle: "Quick Access Project QR Code",
                 qrHint: "Scan with your phone camera to open the project page directly",
                 qrFooter: "Student Project: Fatma Hossam El-Din Soliman - Class 1 / 4",
                 btnShare: "Share Project Link",
-                footerText: 'Designed by: <span>Fatma Hossam El-Din Soliman</span> | Class: <span>1 / 4</span> 🌍',
+                footerText: 'Designed by: <span>Fatma Hossam El-Din Soliman</span> | Class: <span>1 / 4</span> 🐻‍❄️',
                 copyAlert: "Project link copied to clipboard!",
-                layers: [
+                nodes: [
                     {
-                        badge: "Layer 1 of 4 — Crust",
-                        text: "🌍 The thin outermost solid shell we live on, consisting of continental and oceanic crust (5 to 70 km thick)."
+                        badge: "Adaptation 1 of 4 — White Fur & Black Skin",
+                        text: "❄️ Dense white fur provides camouflage in snow while hunting, and black skin underneath absorbs heat to maintain body warmth."
                     },
                     {
-                        badge: "Layer 2 of 4 — Mantle",
-                        text: "🔥 Earth's thickest layer (~2,900 km), composed of hot semi-solid silicate rock with convection currents."
+                        badge: "Adaptation 2 of 4 — Blubber Layer",
+                        text: "🛡️ A thick layer of fat under the skin insulates against extreme cold and serves as an energy reserve."
                     },
                     {
-                        badge: "Layer 3 of 4 — Outer Core",
-                        text: "🌋 A liquid layer of molten iron and nickel whose circulation generates Earth's magnetic field."
+                        badge: "Adaptation 3 of 4 — Wide Paws & Claws",
+                        text: "🐾 Large paws prevent sinking in snow, give grip on ice, and help propel the bear while swimming."
                     },
                     {
-                        badge: "Layer 4 of 4 — Inner Core",
-                        text: "☀️ Earth's solid metallic center; temperatures exceed 5,000°C, kept solid by extreme gravitational pressure."
+                        badge: "Adaptation 4 of 4 — Smell & Behavior",
+                        text: "🧠 An acute sense of smell locates prey from far away, paired with patient hunting behavior."
                     }
                 ]
             }
         };
 
         let currentLang = 'ar';
-        let currentLayer = -1;
+        let currentNode = -1;
         let simTimer = null;
 
         function toggleLanguage() {
@@ -922,23 +886,24 @@
                 }
             });
 
-            if (currentLayer >= 0) {
-                renderLayer(currentLayer);
+            if (currentNode >= 0) {
+                renderNode(currentNode);
             }
         }
 
-        // جزيئات حرارية متحركة في الخلفية
-        const particlesContainer = document.getElementById('particles');
-        for (let i = 0; i < 20; i++) {
-            const s = document.createElement('div');
-            s.className = 'spark';
-            const size = Math.random() * 14 + 6;
-            s.style.width = `${size}px`;
-            s.style.height = `${size}px`;
-            s.style.left = `${Math.random() * 100}%`;
-            s.style.setProperty('--duration', `${Math.random() * 7 + 5}s`);
-            s.style.animationDelay = `${Math.random() * 5}s`;
-            particlesContainer.appendChild(s);
+        // تساقط الثلوج في الخلفية
+        const snowContainer = document.getElementById('snow');
+        for (let i = 0; i < 24; i++) {
+            const flake = document.createElement('div');
+            flake.className = 'snowflake';
+            const size = Math.random() * 7 + 3;
+            flake.style.width = `${size}px`;
+            flake.style.height = `${size}px`;
+            flake.style.left = `${Math.random() * 100}%`;
+            flake.style.setProperty('--duration', `${Math.random() * 7 + 6}s`);
+            flake.style.setProperty('--drift', `${(Math.random() - 0.5) * 90}px`);
+            flake.style.animationDelay = `${Math.random() * 5}s`;
+            snowContainer.appendChild(flake);
         }
 
         // أنيميشن ظهور البطاقات
@@ -949,40 +914,40 @@
         }, { threshold: 0.1 });
         document.querySelectorAll('.card').forEach(card => observer.observe(card));
 
-        const rings = ['r0', 'r1', 'r2', 'r3'];
+        const nodes = ['n0', 'n1', 'n2', 'n3'];
 
-        function renderLayer(index) {
-            rings.forEach((id, i) => {
+        function renderNode(index) {
+            nodes.forEach((id, i) => {
                 const el = document.getElementById(id);
-                if (i === index) el.classList.add('active-ring');
-                else el.classList.remove('active-ring');
+                if (i === index) el.classList.add('active-node');
+                else el.classList.remove('active-node');
             });
-            const info = translations[currentLang].layers[index];
+            const info = translations[currentLang].nodes[index];
             document.getElementById('stage-badge').textContent = info.badge;
             document.getElementById('sim-status').textContent = info.text;
         }
 
-        function selectLayer(index) {
+        function selectNode(index) {
             clearInterval(simTimer);
-            currentLayer = index;
-            renderLayer(currentLayer);
+            currentNode = index;
+            renderNode(currentNode);
         }
 
-        function nextLayer() {
+        function nextNode() {
             clearInterval(simTimer);
-            currentLayer = (currentLayer + 1) % rings.length;
-            renderLayer(currentLayer);
+            currentNode = (currentNode + 1) % nodes.length;
+            renderNode(currentNode);
         }
 
         function runSimulation() {
             clearInterval(simTimer);
-            currentLayer = 0;
-            renderLayer(currentLayer);
+            currentNode = 0;
+            renderNode(currentNode);
 
             simTimer = setInterval(() => {
-                currentLayer++;
-                if (currentLayer < rings.length) {
-                    renderLayer(currentLayer);
+                currentNode++;
+                if (currentNode < nodes.length) {
+                    renderNode(currentNode);
                 } else {
                     clearInterval(simTimer);
                 }
@@ -998,7 +963,7 @@
                 text: window.location.href,
                 width: 180,
                 height: 180,
-                colorDark: "#09050f",
+                colorDark: "#04101e",
                 colorLight: "#ffffff",
                 correctLevel: QRCode.CorrectLevel.H
             });
@@ -1007,7 +972,7 @@
         function shareProject() {
             if (navigator.share) {
                 navigator.share({
-                    title: 'Layers of the Earth - Fatma Hossam El-Din',
+                    title: 'Polar Bear Adaptation - Fatma Hossam El-Din',
                     url: window.location.href
                 }).catch(() => {});
             } else {
